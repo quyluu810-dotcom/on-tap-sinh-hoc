@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Sinh học cuối học kì I</title>
+<meta name="claude:search" content="Ứng dụng ôn tập trắc nghiệm môn Sinh học cuối học kì I cho học sinh khối 10, 11, 12, câu hỏi lấy từ đề cương của trường. Học sinh nhập họ tên và lớp, chọn khối, làm các phần nhiều lựa chọn, đúng sai, trả lời ngắn hoặc đề thử, nộp bài để xem điểm và giải thích từng câu. Có thể cài lên điện thoại như một ứng dụng. Có trang thống kê kết quả theo lớp và trang tạo mã QR theo lớp để học sinh quét vào app. Giao diện xanh lá với hình chuỗi xoắn DNA, giống một bài kiểm tra trực tuyến.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#083822"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ôn tập Sinh"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f7f0,#0b1611);--card:light-dark(#ffffff,#12221a);--soft:light-dark(#e7f1e4,#182d22);
+--ink:light-dark(#10251a,#e2efe6);--mut:light-dark(#4d6457,#9ab3a4);--line:light-dark(#d4e3d3,#25402f);
+--deep:#0c4a2f;--deep2:#083822;--acc:#ff7a45;--accink:#3a1404;
+--ok:light-dark(#157a41,#5fd893);--okbg:light-dark(#e1f5e8,#123623);
+--bad:light-dark(#c63434,#ff8a8a);--badbg:light-dark(#fde7e5,#3a1616);
+--warn:light-dark(#9a6300,#ffd166);--warnbg:light-dark(#fff3d6,#33280c);
+--g:#1f7a4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+/* top bar */
+html{scroll-padding-top:96px}
+#top{background:var(--deep2);color:#eafff1;position:relative;z-index:20}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-right:auto;background:none;border:0;padding:0;color:inherit;text-align:left}
+.brand small{display:block;font-weight:500;font-size:12.5px;opacity:.8}
+.brand svg{width:34px;height:34px;flex:none}
+#nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.who{font-size:14px;opacity:.95;margin-right:4px}
+.tb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px}
+.tb:hover{background:rgba(255,255,255,.2)}
+.tb.inst{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:700}
+.instc{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.instc b{display:block;font-size:18px}.instc span{color:var(--mut);font-size:15px}
+/* bands */
+.band{background:var(--deep);color:#effff4}
+.band .mut{color:#bfe3cc}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-block:34px 40px}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.5px}
+.hero p.lead{font-size:17px;max-width:560px;color:#cdeed9;margin:12px 0 22px}
+.art{display:flex;justify-content:center}
+.hx-v{width:100%;max-width:280px;height:auto}
+.hx-h{display:none;width:100%;height:auto;margin-top:6px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding-block:22px 28px}.hx-v{display:none}.hx-h{display:block}.art{order:-1}}
+/* cards & form */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.login{color:var(--ink);max-width:560px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.login h2{font-size:22px;margin-bottom:14px}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px}
+input.in,select.in,textarea.in{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+input.in:focus,textarea.in:focus,select.in:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 25%,transparent)}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:44px;color:var(--ink)}
+.gbtn svg{width:34px;height:34px;color:var(--gc)}
+.gbtn b{font-size:16px}
+.gbtn span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.gbtn.on{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,var(--card));box-shadow:inset 0 0 0 1px var(--gc)}
+.err{color:var(--bad);font-weight:600;font-size:14.5px;min-height:22px;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;font-size:15.5px;background:var(--soft);color:var(--ink)}
+.btn.g{background:var(--g);color:#fff}
+.btn.acc{background:var(--acc);color:var(--accink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.big{width:100%;font-size:17px;min-height:52px;margin-top:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:not(:disabled):hover{filter:brightness(1.06)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;padding-block:18px}
+.facts div{font-size:14.5px;color:var(--mut)}
+.facts b{display:block;font-size:26px;color:var(--ink);font-weight:800}
+/* home */
+.hello{display:flex;align-items:center;gap:20px;padding-block:26px;flex-wrap:wrap}
+.hello h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+.hello .gart{width:74px;height:74px;flex:none;border-radius:20px;background:color-mix(in srgb,var(--g) 55%,#fff 0%);display:grid;place-items:center;color:#fff}
+.hello .gart svg{width:50px;height:50px}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:14px;margin-top:8px}
+section.sec{padding-block:26px}
+.sec h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.sec p.mut{color:var(--mut);margin:0 0 16px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mode{display:flex;flex-direction:column;gap:8px;border-radius:18px;padding:20px;background:var(--card);border:1px solid var(--line);text-align:left;color:var(--ink);min-height:44px}
+.mode:hover{border-color:var(--g);transform:translateY(-2px)}
+.mode .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--g)}
+.mode .ic svg{width:28px;height:28px}
+.mode b{font-size:18px}
+.mode span{color:var(--mut);font-size:14.5px}
+.mode em{font-style:normal;font-weight:700;color:var(--g);margin-top:auto;font-size:14.5px}
+.mode.feat{grid-column:1/-1;background:var(--g);color:#fff;border-color:transparent;flex-direction:row;align-items:center;gap:20px;flex-wrap:wrap}
+.mode.feat .ic{background:rgba(255,255,255,.18);color:#fff;width:60px;height:60px}
+.mode.feat .ic svg{width:36px;height:36px}
+.mode.feat span{color:#e8fff2}.mode.feat b{font-size:22px}
+.mode.feat em{color:var(--accink);background:var(--acc);padding:10px 18px;border-radius:12px;margin:0 0 0 auto}
+.opt-row{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:15px;color:var(--mut)}
+.opt-row input{width:22px;height:22px;accent-color:var(--g)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.topic{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;font-size:14.5px}
+.topic i{font-style:normal;color:var(--mut);white-space:nowrap}
+/* quiz */
+.qbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.qbar-in{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.qbar-in>div{margin-right:auto}
+.qt{font-weight:800;font-size:16.5px}
+.qs{font-size:14px;color:var(--mut)}
+.prog{height:6px;background:var(--soft)}
+.prog i{display:block;height:100%;background:var(--g);transition:width .25s}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding-block:20px 40px;align-items:start}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qhead{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.chip.g{background:color-mix(in srgb,var(--g) 15%,var(--card));color:var(--g)}
+.qn{font-size:30px;font-weight:800;margin:14px 0 6px;color:var(--g)}
+.qn small{font-size:17px;color:var(--mut);font-weight:600}
+.qq{font-size:18px;font-weight:500;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16.5px;min-height:52px;color:var(--ink)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:15px}
+.opt span{padding-top:2px}
+.opt:hover{border-color:color-mix(in srgb,var(--g) 60%,var(--line))}
+.opt.sel{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,var(--card))}
+.opt.sel b{background:var(--g);color:#fff}
+.tfs{display:grid;gap:10px}
+.tfr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.tfr p{margin:0;font-size:16px}
+@media(max-width:560px){.tfr{grid-template-columns:minmax(0,1fr)}}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:9px 16px;min-height:44px;min-width:72px;font-weight:700;color:var(--mut)}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button.on[data-v$=":1"]{background:var(--ok);color:#fff}
+.seg button.on[data-v$=":0"]{background:var(--bad);color:#fff}
+.sal{display:block;font-weight:600;margin-bottom:6px}
+.sain{max-width:260px;font-size:22px!important;font-weight:700;text-align:center}
+.fig{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.fig img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.fig figcaption{font-size:13px;color:#4d6457;text-align:center}
+.src{font-size:13px;color:var(--mut);margin-top:14px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.navp h3{font-size:17px;margin-bottom:12px}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.dot{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px;color:var(--mut)}
+.dot.done{background:var(--g);border-color:var(--g);color:#fff}
+.dot.part{background:color-mix(in srgb,var(--g) 30%,var(--card));border-color:var(--g);color:var(--ink)}
+.dot.cur{outline:3px solid var(--acc);outline-offset:1px}
+.legend{font-size:13px;color:var(--mut);margin:12px 0 0}
+.note{font-size:13px;color:var(--mut);background:var(--soft);border-radius:12px;padding:10px 12px;margin:12px 0 0}
+/* result */
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;padding-block:28px}
+@media(max-width:640px){.res{grid-template-columns:minmax(0,1fr);justify-items:start}}
+.ring{width:150px;height:150px}
+.res h1{font-size:clamp(30px,4.6vw,44px);font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.tile{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}
+.tile b{display:block;font-size:24px;font-weight:800;color:#fff}
+.tile span{font-size:13.5px;color:#bfe3cc}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding-block:18px}
+.send{background:var(--warnbg);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:15px;border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 12px;align-items:center;font-size:14.5px}
+.bar .tr{grid-column:1/-1;height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:999px}
+.bar .v{text-align:right;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.rv{display:grid;gap:14px}
+.rc{border-left:6px solid var(--line)}
+.rc.ok{border-left-color:var(--ok)}.rc.bad{border-left-color:var(--bad)}.rc.part{border-left-color:var(--warn)}
+.rh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.rh h3{font-size:19px;margin-right:4px}
+.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}.st.part{background:var(--warnbg);color:var(--warn)}
+.ro{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.ro li{display:flex;gap:10px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1.5px solid transparent}
+.ro li b{flex:none}
+.ro li.c{background:var(--okbg);border-color:var(--ok)}
+.ro li.w{background:var(--badbg);border-color:var(--bad)}
+.ro li small{margin-left:auto;font-weight:700;white-space:nowrap;padding-left:8px}
+.ro li.c small{color:var(--ok)}.ro li.w small{color:var(--bad)}
+.ex{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15.5px}
+.ex b.k{color:var(--g)}
+.tfl{display:grid;gap:8px;margin-top:10px}
+.tfl>div{padding:10px 12px;border-radius:10px;background:var(--bg)}
+.tfl p{margin:0}
+.tfl .m{font-size:14px;margin-top:4px;font-weight:600}
+.tfl .m .y{color:var(--ok)}.tfl .m .n{color:var(--bad)}
+.tfl .e{font-size:14.5px;color:var(--mut);margin-top:4px}
+/* essay */
+.es-a{background:var(--okbg);border-radius:12px;padding:12px 16px;margin-top:12px}
+.es-a p{margin:4px 0}
+textarea.in{min-height:110px;resize:vertical}
+/* stats */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.filters label{font-size:13.5px;font-weight:600;color:var(--mut)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kp b{display:block;font-size:30px;font-weight:800;color:var(--g)}
+.kp span{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--mut);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sc{font-weight:800}
+.sc.hi{color:var(--ok)}.sc.lo{color:var(--bad)}
+.empty{color:var(--mut);padding:18px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+/* modal & toast */
+#modal{position:fixed;inset:0;background:rgba(5,20,12,.55);display:grid;place-items:center;padding:16px;z-index:50}
+#modal[hidden]{display:none}
+#modal .card{max-width:480px;width:100%}
+#modal h3{font-size:20px;margin-bottom:8px}
+#modal .acts{padding-bottom:0;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep2);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw}
+#toast.on{opacity:1}
+/* qr */
+.qrw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media(max-width:860px){.qrw{grid-template-columns:minmax(0,1fr)}}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.qrc{background:#fff;color:#10251a;border-radius:18px;padding:18px;text-align:center;border:1px solid var(--line)}
+.qrc .code{width:100%;max-width:320px;margin:0 auto;aspect-ratio:1}
+.qrc .code svg{width:100%;height:100%;display:block}
+.qrc b{display:block;font-size:22px;font-weight:800;margin-top:8px;color:#0c4a2f}
+.qrc span{font-size:14px;color:#4d6457}
+.qrc.one .code{max-width:420px}
+.qrc.one b{font-size:28px}
+.urlbox{font-size:13px;color:var(--mut);word-break:break-all;margin-top:6px}
+.qrc:fullscreen{display:grid;place-content:center;border-radius:0}
+.qrc:fullscreen .code{width:min(80vh,80vw);max-width:none}
+footer{color:var(--mut);font-size:13.5px;padding:26px 0 34px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.mode:hover{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header id="top"><div class="wrap">
+  <button class="brand" data-act="brand" aria-label="Về trang đầu">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f7a4d"/><path d="M12 29c0-10 6-17 17-18-1 11-8 17-17 18z" fill="#a8e27f"/><path d="M12 29c4-5 8-9 13-13" stroke="#0c4a2f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span>Ôn tập Sinh học<small>Cuối học kì I · Năm học 2026 – 2027</small></span>
+  </button>
+  <nav id="nav"></nav>
+</div></header>
+<main id="app"><div class="wrap" style="padding:40px 18px">Đang tải câu hỏi…</div></main>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const BANK = {
+10: {
+  name: "Khối 10",
+  sub: "Sinh học tế bào",
+  topics: {
+    b1: "Bài 1. Giới thiệu khái quát môn Sinh học",
+    b2: "Bài 2. Phương pháp nghiên cứu và học tập môn Sinh học",
+    b3: "Bài 3. Các cấp tổ chức của thế giới sống",
+    b4: "Bài 4. Các nguyên tố hoá học và nước",
+    b5: "Bài 5. Các phân tử sinh học",
+    b7: "Bài 7. Tế bào nhân sơ",
+    b8: "Bài 8. Tế bào nhân thực",
+    b10: "Bài 10. Trao đổi chất qua màng tế bào",
+    b12: "Bài 12. Truyền tin tế bào"
+  },
+  mc: [
+    ["Đâu không phải là phương pháp thường được áp dụng trong nghiên cứu sinh học?", ["Phương pháp quan sát.", "Phương pháp thực nghiệm khoa học.", "Phương pháp làm việc trong phòng thí nghiệm.", "Phương pháp suy đoán cảm tính."], 3, "b2", "Các phương pháp nghiên cứu sinh học gồm: phương pháp quan sát, phương pháp làm việc trong phòng thí nghiệm và phương pháp thực nghiệm khoa học. \"Suy đoán cảm tính\" không dựa trên quan sát hay thí nghiệm nên không phải phương pháp nghiên cứu khoa học."],
+    ["Để quan sát hình dạng và kích thước tế bào thực vật, chúng ta cần dùng dụng cụ nào sau đây?", ["Kính lúp.", "Kính thiên văn.", "Kính hiển vi.", "Kính cận."], 2, "b2", "Tế bào có kích thước rất nhỏ nên phải dùng kính hiển vi – một thiết bị nghiên cứu và học tập môn Sinh học – mới quan sát được hình dạng và kích thước của tế bào."],
+    ["Đặc điểm nào dưới đây không phải là đặc điểm chung của thế giới sống?", ["Tổ chức theo nguyên tắc thứ bậc.", "Hệ thống khép kín và tự điều chỉnh.", "Hệ thống mở và tự điều chỉnh.", "Liên tục tiến hoá."], 1, "b3", "Đặc điểm chung của các cấp độ tổ chức sống: tổ chức theo nguyên tắc thứ bậc, là hệ thống MỞ và tự điều chỉnh, liên tục tiến hoá. Thế giới sống luôn trao đổi chất với môi trường nên không phải hệ thống \"khép kín\"."],
+    ["Cấp độ nhỏ nhất có đầy đủ các đặc điểm của sự sống là", ["nguyên tử.", "phân tử.", "tế bào.", "mô."], 2, "b3", "Theo học thuyết tế bào, tế bào là đơn vị cấu trúc và chức năng của mọi cơ thể sống. Nguyên tử, phân tử chưa biểu hiện đặc tính sống; vì vậy tế bào là cấp độ nhỏ nhất có đầy đủ đặc điểm của sự sống."],
+    ["Hoạt động nào sau đây có thể ảnh hưởng tích cực đến sự phát triển bền vững?", ["Vứt rác bừa bãi, không đúng quy định.", "Săn bắt động vật, thực vật quý hiếm.", "Trồng và bảo vệ thảm thực vật.", "Xả chất thải chưa qua xử lí vào môi trường."], 2, "b1", "Trồng và bảo vệ thảm thực vật giúp bảo vệ môi trường sống – đúng với vai trò của sinh học trong phát triển bền vững. Các hoạt động còn lại gây ô nhiễm hoặc làm suy giảm tài nguyên sinh vật."],
+    ["Sự phát triển nhằm thoả mãn nhu cầu của thế hệ hiện tại nhưng không làm ảnh hưởng đến khả năng nhu cầu của thế hệ tương lai được gọi là", ["tăng trưởng kinh tế.", "phát triển bền vững.", "phát triển đa dạng.", "tiến bộ sinh học."], 1, "b1", "Đây chính là định nghĩa phát triển bền vững: đáp ứng nhu cầu hiện tại mà không làm tổn hại khả năng đáp ứng nhu cầu của thế hệ tương lai."],
+    ["Lĩnh vực nào dưới đây nghiên cứu về cấu tạo và hoạt động sống của tế bào?", ["Di truyền học.", "Sinh học tế bào.", "Giải phẫu học.", "Động vật học."], 1, "b1", "Sinh học tế bào là lĩnh vực nghiên cứu cấu tạo và hoạt động sống của tế bào. Di truyền học nghiên cứu về di truyền, giải phẫu học nghiên cứu cấu tạo cơ thể, động vật học nghiên cứu về động vật."],
+    ["Liên kết nào sau đây được hình thành giữa các phân tử nước?", ["Liên kết cộng hoá trị.", "Liên kết hydrogen.", "Liên kết ion.", "Liên kết cộng hoá trị và liên kết ion."], 1, "b4", "Phân tử nước phân cực (đầu O tích điện âm một phần, đầu H tích điện dương một phần) nên các phân tử nước hút nhau bằng liên kết hydrogen. Liên kết cộng hoá trị là liên kết giữa O và H bên trong một phân tử nước."],
+    ["Tính chất nào của nước là nền tảng của nhiều đặc tính lí – hoá, làm cho nước có vai trò quan trọng đối với sự sống?", ["Tính dẫn điện.", "Tính dẫn nhiệt.", "Tính bay hơi.", "Tính phân cực."], 3, "b4", "Đặc điểm cấu tạo phân tử nước – tính phân cực – quy định các tính chất vật lí, hoá học và sinh học của nước (là dung môi, điều hoà nhiệt...), từ đó quy định vai trò sinh học của nước trong tế bào."],
+    ["Các nguyên tố đa lượng nào dưới đây chiếm khoảng 96% khối lượng vật chất sống ở hầu hết các cơ thể sinh vật?", ["C, H, O, K.", "C, H, Ca, Mg.", "C, H, O, N.", "H, O, S, Ca."], 2, "b4", "Bốn nguyên tố C, H, O, N chiếm khoảng 96% khối lượng vật chất sống; chúng là các nguyên tố đa lượng tham gia cấu trúc chính của tế bào."],
+    ["Những phân tử hữu cơ được tổng hợp và tồn tại trong các tế bào sống được gọi là?", ["Phân tử sinh học.", "Tinh thể.", "Phân tử lí học.", "Nguyên tử."], 0, "b5", "Khái niệm: phân tử sinh học là những phân tử hữu cơ được tổng hợp và tồn tại trong tế bào sống, gồm carbohydrate, lipid, protein và nucleic acid."],
+    ["Loại thực phẩm giàu protein cung cấp cho cơ thể là", ["chuối.", "rau.", "mía.", "tôm."], 3, "b5", "Tôm (thịt, cá, trứng, sữa...) là nguồn thực phẩm giàu protein. Chuối, mía chủ yếu cung cấp đường (carbohydrate); rau cung cấp vitamin, chất khoáng, chất xơ."],
+    ["Nguồn thực phẩm nào dưới đây cung cấp nhiều tinh bột?", ["Mật ong, sữa.", "Sữa, cá.", "Gạo, khoai tây.", "Rau cải, thịt lợn."], 2, "b5", "Gạo, khoai tây là nguồn thực phẩm cung cấp nhiều tinh bột (một loại carbohydrate). Sữa, cá, thịt chủ yếu cung cấp protein, lipid."],
+    ["Đặc điểm nào dưới đây là đặc điểm chung của các loại lipid?", ["Có tính axit.", "Có tính kị nước.", "Cấu trúc theo nguyên tắc đa phân.", "Có tính phân cực."], 1, "b5", "Các loại lipid đều có tính kị nước (không tan trong nước). Lipid không cấu trúc theo nguyên tắc đa phân như protein, nucleic acid."],
+    ["Đặc điểm nào sau đây là của tế bào nhân sơ?", ["Có nhân chính thức.", "Chưa có nhân chính thức.", "NST tập trung lại tạo thành nhân.", "Có màng nhân bao bọc vật chất di truyền."], 1, "b7", "Tế bào nhân sơ chưa có nhân chính thức (chưa có màng nhân); vật chất di truyền nằm ở vùng nhân. Có màng nhân là đặc điểm của tế bào nhân thực."],
+    ["Cấu tạo chung của tế bào nhân sơ gồm 3 thành phần chính là:", ["thành tế bào, màng sinh chất, nhân.", "màng sinh chất, tế bào chất, vùng nhân.", "thành tế bào, tế bào chất, nhân.", "thành tế bào, màng sinh chất, vùng nhân."], 1, "b7", "Ba thành phần chính của tế bào nhân sơ: màng sinh chất, tế bào chất và vùng nhân. Tế bào nhân sơ không có \"nhân\" hoàn chỉnh nên loại các phương án có chữ \"nhân\"."],
+    ["Loại bào quan chỉ có ở tế bào thực vật, không có ở tế bào động vật là:", ["trung thể.", "ti thể.", "lưới nội chất hạt.", "lục lạp."], 3, "b8", "Tế bào thực vật có lục lạp, tế bào động vật không có lục lạp (đề cương – câu tự luận 3, 4). Ti thể và lưới nội chất hạt có ở cả hai loại tế bào."],
+    ["Tế bào nhân sơ không có đặc điểm nào sau đây?", ["Có kích thước nhỏ.", "Chưa có màng nhân.", "Không có các bào quan có màng bao bọc.", "Có hệ thống nội màng chia tế bào chất thành nhiều khoang nhỏ."], 3, "b7", "Hệ thống nội màng chia tế bào chất thành các khoang là đặc điểm của tế bào nhân thực. Tế bào nhân sơ có kích thước nhỏ, chưa có màng nhân, không có bào quan có màng bao bọc."],
+    ["Đặc điểm nào sau đây không phải là đặc điểm chung của tế bào nhân thực?", ["Có màng nhân.", "Có hệ thống nội màng.", "Có thành tế bào là cellulose.", "Có cấu tạo phức tạp."], 2, "b8", "Thành tế bào bằng cellulose chỉ có ở tế bào thực vật; tế bào động vật (cũng là tế bào nhân thực) không có thành tế bào. Vì vậy đây không phải đặc điểm chung của tế bào nhân thực."],
+    ["Người ta gọi là tế bào nhân thực vì", ["Có hệ thống nội màng.", "Có vật chất di truyền là DNA.", "Có kích thước lớn.", "Có màng nhân bao bọc vật chất di truyền."], 3, "b8", "Tên gọi \"nhân thực\" xuất phát từ việc tế bào đã có nhân hoàn chỉnh – có màng nhân bao bọc vật chất di truyền. Tế bào nhân sơ cũng có DNA nhưng chưa có màng nhân."],
+    ["Lục lạp là bào quan chỉ có ở tế bào", ["Động vật.", "Vi khuẩn.", "Nấm.", "Thực vật, tảo."], 3, "b8", "Lục lạp là bào quan quang hợp, chỉ có ở tế bào thực vật và tảo; tế bào động vật, nấm, vi khuẩn không có lục lạp."],
+    ["Sinh vật nào sau đây không phải sinh vật nhân thực là", ["Thực vật.", "Động vật.", "Vi khuẩn.", "Nấm."], 2, "b7", "Vi khuẩn có cấu tạo tế bào nhân sơ (chưa có màng nhân, vùng nhân chứa DNA vòng). Thực vật, động vật, nấm đều là sinh vật nhân thực."],
+    ["Quá trình vận chuyển nào sau đây không tiêu tốn năng lượng của tế bào?", ["Vận chuyển chủ động.", "Khuếch tán đơn giản.", "Thực bào.", "Xuất bào."], 1, "b10", "Khuếch tán đơn giản là hình thức vận chuyển thụ động: chất đi theo chiều gradien nồng độ, không tiêu tốn năng lượng. Vận chuyển chủ động, thực bào, xuất bào đều cần năng lượng ATP."],
+    ["Truyền tin tế bào là gì?", ["Sự phát tán các phân tử tín hiệu từ tế bào này sang tế bào khác.", "Quá trình tế bào tiếp nhận, xử lí và đáp ứng với các tín hiệu từ môi trường hoặc tế bào khác.", "Sự vận chuyển các chất tan qua màng sinh chất giữa các tế bào.", "Sự thu nhận các chất dinh dưỡng từ môi trường vào tế bào."], 1, "b12", "Truyền tin tế bào là quá trình tế bào tiếp nhận, xử lí và đáp ứng các tín hiệu, gồm 3 giai đoạn: tiếp nhận → truyền tin → đáp ứng. Phương án A mới chỉ nói đến việc phát tán tín hiệu."],
+    ["Trong cơ thể đa bào, theo cách phân loại các hình thức truyền tin giữa các tế bào, có bao nhiêu hình thức chủ yếu?", ["5", "3", "2", "4"], 3, "b12", "Theo đáp án của đề cương, truyền tin giữa các tế bào trong cơ thể đa bào có 4 hình thức chủ yếu."],
+    ["Hiện tượng thẩm thấu là", ["sự khuếch tán của các phân tử nước qua màng bán thấm.", "sự khuếch tán của các ion qua màng.", "sự khuếch tán của các chất qua màng.", "sự khuếch tán của chất tan qua màng."], 0, "b10", "Thẩm thấu là trường hợp riêng của khuếch tán: đó là sự khuếch tán của các phân tử NƯỚC qua màng bán thấm."],
+    ["Điều kiện cần thiết để vận chuyển chủ động diễn ra là gì?", ["Có bơm protein và năng lượng ATP.", "Có kênh protein và không cần năng lượng.", "Có thụ thể protein và nồng độ cao của chất tan.", "Có nhiệt độ cao và nồng độ chất tan cao."], 0, "b10", "Vận chuyển chủ động đi ngược chiều gradien nồng độ nên cần protein vận chuyển (bơm) trên màng và tiêu tốn năng lượng ATP (đề cương – tự luận câu 2)."],
+    ["Vận chuyển vật chất nhờ biến dạng màng tế bào là phương thức vận chuyển các chất", ["có kích thước nhỏ và mang điện.", "có kích thước nhỏ và không tan trong nước.", "có kích thước nhỏ và phân cực.", "có kích thước lớn nhờ thực bào, ẩm bào, xuất bào."], 3, "b10", "Các chất có kích thước lớn được vận chuyển nhờ biến dạng màng sinh chất: nhập bào (thực bào, ẩm bào) và xuất bào."],
+    ["Cấp độ tổ chức sống được hiểu là gì?", ["Sự phân chia các loài sinh vật theo đặc điểm hình thái.", "Cấp bậc tổ chức của vật chất có biểu hiện đặc tính của sự sống.", "Sự hình thành các cơ quan trong cơ thể sinh vật.", "Các dạng sinh trưởng khác nhau của sinh vật."], 1, "b3", "Khái niệm: cấp độ tổ chức sống là cấp bậc tổ chức của vật chất có biểu hiện đầy đủ các đặc tính của sự sống."],
+    ["Điều nào dưới đây đúng về mối quan hệ giữa các cấp độ tổ chức sống?", ["Các cấp độ tồn tại độc lập, không ảnh hưởng lẫn nhau.", "Cấp độ cao hơn không phụ thuộc cấp độ thấp hơn.", "Cấp độ thấp hơn là nền tảng hình thành cấp độ cao hơn.", "Mọi cấp độ tổ chức sống đều có đặc điểm giống nhau hoàn toàn."], 2, "b3", "Thế giới sống tổ chức theo nguyên tắc thứ bậc: cấp độ thấp hơn làm nền tảng để hình thành cấp độ cao hơn, các cấp độ có quan hệ mật thiết với nhau."],
+    ["Phát biểu nào sau đây phù hợp nhất với học thuyết tế bào?", ["Tế bào chỉ có ở sinh vật đa bào.", "Tế bào là đơn vị cấu trúc và chức năng của mọi cơ thể sống, mọi tế bào đều được sinh ra từ tế bào có trước.", "Tế bào chỉ thực hiện chức năng trao đổi chất.", "Tế bào có cấu tạo và kích thước hoàn toàn giống nhau ở mọi loài."], 1, "b4", "Nội dung học thuyết tế bào: mọi sinh vật đều được cấu tạo từ tế bào; tế bào là đơn vị cấu trúc và chức năng của cơ thể sống; tế bào được sinh ra từ tế bào có trước."],
+    ["Phát biểu nào sau đây đúng về vai trò các nguyên tố trong tế bào?", ["Nguyên tố vi lượng chiếm tỉ lệ lớn trong tế bào.", "Carbon ít tạo được liên kết nên kém quan trọng.", "Nước không tham gia vào các phản ứng sinh hoá.", "Nguyên tố đa lượng tham gia cấu trúc chính của tế bào."], 3, "b4", "Nguyên tố đa lượng tham gia cấu tạo chính của tế bào. Sai ở các ý khác: vi lượng chiếm tỉ lệ rất nhỏ; carbon liên kết được với chính nó và nhiều nhóm chức nên rất quan trọng; nước có tham gia phản ứng sinh hoá."],
+    ["Vai trò nào sau đây đúng của nước trong tế bào?", ["Là chất dự trữ năng lượng chính của tế bào.", "Chỉ tham gia cấu trúc mà không tham gia phản ứng hoá sinh.", "Là dung môi cho các phản ứng sinh học và tham gia điều hoà nhiệt độ cơ thể.", "Không có vai trò trong vận chuyển chất."], 2, "b4", "Nhờ tính phân cực, nước là dung môi hoà tan nhiều chất, là môi trường cho các phản ứng sinh hoá, tham gia vận chuyển chất và điều hoà nhiệt độ cơ thể."],
+    ["Đặc điểm kích thước đặc trưng của tế bào nhân sơ là:", ["Lớn, kích thước phổ biến từ 50–100 µm.", "Nhỏ, thường chỉ từ 1–5 µm.", "Tương đương tế bào động vật, khoảng 20–30 µm.", "Chỉ lớn khi phân chia, còn bình thường rất khó quan sát."], 1, "b7", "Tế bào nhân sơ có kích thước nhỏ, thường chỉ khoảng 1–5 µm."],
+    ["Cấu trúc nào sau đây có ở tế bào nhân sơ và đúng với chức năng của nó?", ["Nhân hoàn chỉnh – chứa ADN nằm trong màng nhân.", "Ty thể – thực hiện hô hấp hiếu khí.", "Vùng nhân – chứa phân tử ADN vòng, mang thông tin di truyền.", "Lưới nội chất – tổng hợp protein và lipid."], 2, "b7", "Tế bào nhân sơ có vùng nhân chứa phân tử DNA vòng mang thông tin di truyền. Nhân sơ không có nhân hoàn chỉnh, không có ti thể và lưới nội chất (bào quan có màng)."]
+  ],
+  tf: [
+    ["Dựa vào kiến thức về quá trình tiếp nhận tín hiệu ở tế bào, trong đó phân tử truyền tin sẽ liên kết với protein thụ thể làm thụ thể thay đổi cấu hình để bắt đầu quá trình truyền tin, hãy xác định các nhận định sau là Đúng hay Sai:", "b12", [
+      ["Phân tử truyền tin liên kết với thụ thể làm thụ thể thay đổi hình dạng để kích hoạt tín hiệu.", true, "Đúng – đây chính là giai đoạn tiếp nhận: phân tử truyền tin liên kết vào protein thụ thể làm thụ thể thay đổi hình dạng."],
+      ["Mọi thụ thể tiếp nhận tín hiệu đều nằm trên màng sinh chất.", false, "Sai – không phải mọi thụ thể đều nằm trên màng sinh chất; có những thụ thể nằm bên trong tế bào."],
+      ["Chỉ khi phân tử truyền tin đi vào trong tế bào thì mới có thể kích hoạt thụ thể.", false, "Sai – phân tử truyền tin chỉ cần liên kết với thụ thể (ví dụ thụ thể trên màng) là làm thụ thể đổi cấu hình và kích hoạt, không bắt buộc phải đi vào tế bào."],
+      ["Tiếp nhận tín hiệu là bước khởi đầu giúp tế bào nhận biết và phản ứng với thay đổi từ môi trường.", true, "Đúng – truyền tin tế bào gồm: tiếp nhận → truyền tin → đáp ứng; tiếp nhận là bước khởi đầu."]
+    ]],
+    ["Dựa vào sơ đồ quá trình truyền tin trong tế bào, trong đó tín hiệu được khuếch đại qua chuỗi các tương tác phân tử và dẫn đến đáp ứng như điều khiển phiên mã, dịch mã hoặc điều hòa hoạt động enzyme, hãy xác định các nhận định dưới đây là Đúng hay Sai:", "b12", [
+      ["Truyền tin là chuỗi các tương tác phân tử chuyển tiếp tín hiệu từ thụ thể đến phân tử đích bên trong tế bào.", true, "Đúng – đúng với khái niệm giai đoạn truyền tin."],
+      ["Mọi đáp ứng của tế bào đều diễn ra trong nhân vì chỉ có nhân mới phản ứng với tín hiệu.", false, "Sai – đáp ứng có thể là điều hoà hoạt động của enzyme trong tế bào chất, không phải mọi đáp ứng đều diễn ra trong nhân."],
+      ["Điều chỉnh hoạt động phiên mã hoặc dịch mã là một trong những dạng đáp ứng của tế bào.", true, "Đúng – giai đoạn đáp ứng: tế bào phát tín hiệu điều khiển phiên mã, dịch mã hoặc điều hoà hoạt động của tế bào."],
+      ["Tế bào cũng có thể đáp ứng tín hiệu bằng cách thay đổi hoạt động của enzyme.", true, "Đúng – điều hoà hoạt động enzyme là một dạng đáp ứng của tế bào."]
+    ]],
+    ["Hãy cho biết mỗi nhận định sau đây là Đúng hay Sai khi nói về cấu trúc của protein?", "b5", [
+      ["Cấu trúc bậc 1 của protein là trình tự các amino acid trong một chuỗi polypeptid.", true, "Đúng – cấu trúc bậc 1 là trình tự sắp xếp các amino acid trong chuỗi polypeptide."],
+      ["Cấu trúc không gian bậc 3 của phân tử protein gồm hai hay nhiều chuỗi polypeptide kết hợp với nhau.", false, "Sai – hai hay nhiều chuỗi polypeptide kết hợp với nhau là cấu trúc bậc 4. Bậc 3 là chuỗi polypeptide (dạng xoắn hoặc gấp nếp) tiếp tục co xoắn tạo cấu trúc không gian ba chiều."],
+      ["Cấu trúc không gian bậc 4 của phân tử protein là chuỗi polypeptide ở dạng xoắn hoặc gấp nếp tiếp tục co xoắn.", false, "Sai – mô tả này là của cấu trúc bậc 3; bậc 4 gồm hai hay nhiều chuỗi polypeptide kết hợp với nhau."],
+      ["Khi cấu trúc không gian ba chiều bị phá vỡ, phân tử protein không thực hiện được chức năng sinh học.", true, "Đúng – chức năng của protein phụ thuộc vào cấu trúc không gian; cấu trúc bị phá vỡ thì protein mất chức năng."]
+    ]],
+    ["Thịt bò và thịt lợn đều giàu protein nhưng khi nấu lên lại có độ dai và mùi vị khác nhau. Ngoài ra, khi xét nghiệm DNA, cơ quan pháp luật có thể xác định được danh tính hoặc quan hệ huyết thống giữa các cá nhân. Hãy vận dụng kiến thức về các phân tử sinh học trong tế bào cho biết các nhận định dưới đây đúng hay sai?", "b5", [
+      ["Một trong những nguyên nhân làm thịt bò và thịt lợn có đặc điểm khác nhau là sự khác biệt về cấu trúc và thành phần protein.", true, "Đúng – thịt bò và thịt lợn cùng là protein nhưng khác nhau về thành phần, trình tự amino acid và cấu trúc nên có đặc điểm khác nhau."],
+      ["Cơ thể người tự tổng hợp được tất cả các amino acid nên không cần bổ sung protein từ thức ăn.", false, "Sai – cơ thể người không tự tổng hợp được một số amino acid, vì vậy cần bổ sung protein từ thức ăn (ăn uống hợp lí)."],
+      ["Những người trong cùng một gia đình có DNA giống nhau hoàn toàn.", false, "Sai – người cùng gia đình có DNA giống nhau nhiều nhưng không giống nhau hoàn toàn; vì vậy DNA mới dùng được để xác định danh tính, huyết thống."],
+      ["DNA giúp truy tìm tội phạm vì một số vùng trình tự nucleotide có tính đa hình, tạo nên đặc điểm nhận dạng di truyền khác nhau giữa phần lớn các cá thể.", true, "Đúng – đây là cơ sở của việc dùng DNA để truy tìm tội phạm, xác định huyết thống."]
+    ]]
+  ],
+  sa: [
+    ["Trong số các bào quan: ti thể, ribosome, peroxisome, lục lạp. Có bao nhiêu bào quan không có màng bao bọc?", "1", "b8", "Chỉ có ribosome là bào quan không có màng bao bọc. Ti thể và lục lạp có màng kép, peroxisome có màng đơn."],
+    ["Cho các cấu trúc: lục lạp, nhân, bộ máy Golgi, thành tế bào, ti thể. Có bao nhiêu cấu trúc có ở cả tế bào thực vật và tế bào động vật?", "3", "b8", "Có ở cả hai loại tế bào: nhân, bộ máy Golgi, ti thể (3 cấu trúc). Lục lạp và thành tế bào chỉ có ở tế bào thực vật."],
+    ["Hình dưới đây mô tả 3 hình thức vận chuyển các chất qua màng tế bào. Có bao nhiêu hình thức minh hoạ cho sự vận chuyển chủ động?", "1", "b10", "Chỉ hình số 1 là vận chuyển chủ động: chất được bơm qua protein vận chuyển, có tiêu tốn năng lượng (ATP – kí hiệu tia sét). Hình số 2 (qua kênh protein) và số 3 (qua lớp phospholipid kép) là vận chuyển thụ động.", true],
+    ["Hình dưới đây mô tả 3 hình thức vận chuyển các chất qua màng tế bào. Có bao nhiêu hình thức minh hoạ cho sự vận chuyển thụ động?", "2", "b10", "Hình số 2 (khuếch tán qua kênh protein) và hình số 3 (khuếch tán trực tiếp qua lớp phospholipid kép) là vận chuyển thụ động: theo chiều gradien nồng độ, không tốn năng lượng → 2 hình thức.", true],
+    ["Vật sống hay không sống đều được cấu tạo từ các nguyên tố hóa học và có thể được tổ chức thành các cấp độ khác nhau và có nhiều đặc điểm. Trong các cấp độ tổ chức sống sau đây: Cơ thể, quần thể, hệ sinh thái, tế bào, mô, cơ quan, quần xã, phân tử. Có bao nhiêu cấp độ thuộc cấp tổ chức sống trung gian?", "3", "b3", "Các cấp tổ chức sống cơ bản là tế bào, cơ thể, quần thể, quần xã, hệ sinh thái. Còn lại phân tử, mô, cơ quan là cấp trung gian → 3."],
+    ["Vật sống hay không sống đều được cấu tạo từ các nguyên tố hóa học và có thể được tổ chức thành các cấp độ khác nhau và có nhiều đặc điểm. Cho các cấp độ tổ chức sống sau đây: Cơ thể, quần thể, hệ sinh thái, tế bào, mô, cơ quan, quần xã, phân tử. Có bao nhiêu cấp độ thuộc cấp tổ chức sống cơ bản?", "5", "b3", "Cấp tổ chức sống cơ bản gồm: tế bào, cơ thể, quần thể, quần xã, hệ sinh thái → 5."]
+  ],
+  es: [
+    ["Vận chuyển thụ động qua màng sinh chất là gì? Nêu đặc điểm của hình thức vận chuyển này.", "b10", ["<b>Khái niệm:</b> Vận chuyển thụ động là hình thức vận chuyển các chất qua màng sinh chất không tiêu tốn năng lượng của tế bào.", "<b>Đặc điểm:</b>", "– Các chất di chuyển theo chiều gradien nồng độ (từ nơi có nồng độ cao đến nơi có nồng độ thấp).", "– Có thể diễn ra trực tiếp qua lớp phospholipid kép hoặc nhờ protein màng."]],
+    ["Vận chuyển chủ động qua màng sinh chất là gì? Nêu đặc điểm của hình thức vận chuyển này.", "b10", ["<b>Khái niệm:</b> Vận chuyển chủ động là hình thức vận chuyển các chất qua màng sinh chất ngược chiều gradien nồng độ.", "<b>Đặc điểm:</b>", "– Tiêu tốn năng lượng ATP.", "– Cần có sự tham gia của protein vận chuyển trên màng sinh chất."]],
+    ["Một tế bào có màng sinh chất, tế bào chất và nhân hoàn chỉnh, nhưng không có thành tế bào và lục lạp. Em hãy phán đoán đây là loại tế bào nào? Hãy giải thích và nêu hai đặc điểm khác nhau cơ bản giữa tế bào động vật và tế bào thực vật.", "b8", ["– Đây là <b>tế bào động vật</b>.", "– <b>Giải thích:</b> Tế bào động vật không có thành tế bào và lục lạp.", "– <b>Hai điểm khác nhau cơ bản:</b>", "+ Tế bào thực vật có thành tế bào bằng cellulose, tế bào động vật không có thành tế bào.", "+ Tế bào thực vật thường có lục lạp và không bào lớn, tế bào động vật không có lục lạp và không bào lớn như tế bào thực vật."]],
+    ["Một tế bào có thành tế bào bằng cellulose, có lục lạp và không bào lớn. Em hãy phán đoán đây là loại tế bào nào? Hãy giải thích và nêu hai điểm khác nhau cơ bản giữa tế bào thực vật và tế bào động vật.", "b8", ["– Đây là <b>tế bào thực vật</b>.", "– <b>Giải thích:</b> Vì tế bào có thành cellulose, lục lạp và không bào lớn – đây là những đặc điểm đặc trưng của tế bào thực vật.", "– <b>Hai điểm khác nhau cơ bản:</b>", "+ Tế bào thực vật có thành tế bào, tế bào động vật không có thành tế bào.", "+ Tế bào thực vật thường có lục lạp và không bào lớn, tế bào động vật không có lục lạp và không bào lớn như tế bào thực vật."]]
+  ]
+},
+11: {
+  name: "Khối 11",
+  sub: "Trao đổi chất và chuyển hoá năng lượng",
+  topics: {
+    t1: "Khái quát về trao đổi chất và chuyển hoá năng lượng",
+    t2: "Trao đổi nước và khoáng ở thực vật",
+    t3: "Quang hợp ở thực vật",
+    t4: "Hô hấp ở thực vật",
+    t5: "Dinh dưỡng và tiêu hoá ở động vật",
+    t6: "Hô hấp ở động vật",
+    t7: "Tuần hoàn ở động vật"
+  },
+  mc: [
+    ["Sinh vật có thể tồn tại, sinh trưởng, phát triển và thích nghi với môi trường sống là nhờ có quá trình?", ["Quá trình trao đổi chất và sinh sản.", "Quá trình chuyển hóa năng lượng.", "Quá trình trao đổi chất và chuyển hóa năng lượng.", "Quá trình trao đổi chất và cảm ứng."], 2, "t1", "Nhờ trao đổi chất và chuyển hoá năng lượng, sinh vật mới tồn tại, sinh trưởng, phát triển và thích nghi với môi trường. Hai quá trình này luôn đi đôi với nhau."],
+    ["Trao đổi chất và chuyển hóa năng lượng giúp gì cho sinh vật?", ["Giúp sinh vật mất năng lượng.", "Giúp sinh vật tồn tại và phát triển.", "Giúp sinh vật sống gần nhau hơn.", "Giúp sinh vật sống xa nhau hơn."], 1, "t1", "Vai trò của trao đổi chất và chuyển hoá năng lượng: đảm bảo cho sinh vật tồn tại và phát triển."],
+    ["Con đường nào giúp vận chuyển nước và khoáng từ rễ lên lá trong thực vật?", ["Con đường gian bào.", "Mạch gỗ.", "Mạch rây.", "Con đường khí khổng."], 1, "t2", "Các chất trong cây được vận chuyển theo hai dòng: dòng mạch gỗ vận chuyển nước và khoáng từ rễ lên lá; dòng mạch rây vận chuyển chất hữu cơ."],
+    ["Quá trình hấp thụ nước và khoáng ở thực vật chủ yếu diễn ra qua cơ quan nào?", ["Thân.", "Rễ.", "Lá.", "Hoa."], 1, "t2", "Rễ (tế bào lông hút của rễ) là cơ quan chủ yếu hấp thụ nước và ion khoáng từ đất."],
+    ["Những mạch có trong cơ thể của thực vật là?", ["Mạch gỗ và mạch thân.", "Mạch gỗ và mạch rây.", "Mạch rây và mạch nước.", "Mạch nước và mạch khoáng."], 1, "t2", "Thực vật có hai loại mạch dẫn: mạch gỗ (dẫn nước, khoáng) và mạch rây (dẫn chất hữu cơ)."],
+    ["Quang hợp ở thực vật là quá trình nào sau đây?", ["Quá trình phân giải chất hữu cơ nhờ enzyme.", "Quá trình hấp thụ nước và muối khoáng từ đất.", "Quá trình chuyển hóa năng lượng hóa học thành nhiệt năng.", "Quá trình tổng hợp chất hữu cơ nhờ năng lượng ánh sáng."], 3, "t3", "Quang hợp là quá trình thực vật sử dụng năng lượng ánh sáng để tổng hợp chất hữu cơ (từ CO₂ và H₂O). Phân giải chất hữu cơ là hô hấp."],
+    ["Cơ quan chủ yếu nào ở thực vật thực hiện quang hợp?", ["Hoa.", "Rễ.", "Lá.", "Thân."], 2, "t3", "Lá là cơ quan chủ yếu thực hiện quang hợp."],
+    ["Hô hấp ở thực vật là quá trình nào sau đây?", ["Thực vật sử dụng ánh sáng để tổng hợp chất hữu cơ.", "Thực vật phân giải chất hữu cơ để giải phóng năng lượng.", "Thực vật hấp thụ khí CO₂ để tổng hợp chất hữu cơ.", "Thực vật hấp thụ nước và muối khoáng từ đất."], 1, "t4", "Hô hấp ở thực vật là quá trình phân giải chất hữu cơ để giải phóng năng lượng. Phương án A, C mô tả quang hợp; D là hấp thụ nước và khoáng."],
+    ["Hô hấp ở thực vật diễn ra khi nào?", ["Chỉ khi có ánh sáng.", "Chỉ vào ban ngày.", "Chỉ vào ban đêm.", "Cả ngày và đêm."], 3, "t4", "Hô hấp diễn ra liên tục ở tế bào sống, cả ngày và đêm, không phụ thuộc ánh sáng như quang hợp."],
+    ["Quá trình dinh dưỡng ở động vật gồm?", ["Lấy thức ăn, tiêu hóa, thải chất cặn bã.", "Lấy thức ăn, tiêu hóa, hấp thụ và đồng hóa chất dinh dưỡng.", "Săn mồi, tiêu hóa, thải chất cặn bã.", "Săn mồi, tiêu hóa, hấp thụ và thải chất cặn bã."], 1, "t5", "Quá trình dinh dưỡng gồm 4 giai đoạn: lấy thức ăn → tiêu hoá thức ăn → hấp thụ chất dinh dưỡng → đồng hoá các chất."],
+    ["Những kiểu tiêu hóa thức ăn ở động vật?", ["Tiêu hóa nội sinh, tiêu hóa ngoại sinh.", "Tiêu hóa nội bào, tiêu hóa ngoại bào.", "Tiêu hóa bán hoàn toàn, tiêu hóa hoàn toàn.", "Tiêu hóa vi phân, tiêu hóa đẳng phân."], 1, "t5", "Có hai kiểu tiêu hoá: tiêu hoá nội bào (trong tế bào) và tiêu hoá ngoại bào (ngoài tế bào, trong túi hoặc ống tiêu hoá)."],
+    ["Ở động vật chưa có cơ quan tiêu hóa sẽ tiêu hóa?", ["Đẳng phân.", "Bán hoàn toàn.", "Ngoại sinh.", "Nội bào."], 3, "t5", "Động vật chưa có cơ quan tiêu hoá (như trùng amip, trùng giày) tiêu hoá thức ăn bên trong tế bào – tiêu hoá nội bào."],
+    ["Tiêu hóa ở những động vật đã có cơ quan tiêu hóa là?", ["Hoàn toàn.", "Ngoại bào.", "Nội sinh.", "Vi phân."], 1, "t5", "Động vật có cơ quan tiêu hoá (túi tiêu hoá, ống tiêu hoá) có tiêu hoá ngoại bào – thức ăn được tiêu hoá trong lòng túi/ống tiêu hoá."],
+    ["Muỗi là loài động vật?", ["Ăn hút.", "Săn mồi.", "Ăn lọc.", "Ăn thức ăn rắn kích cỡ nhỏ."], 0, "t5", "Muỗi lấy thức ăn bằng cách hút máu → thuộc nhóm ăn hút."],
+    ["Loài động vật nào tiêu hóa thức ăn trong ống tiêu hóa?", ["Thủy tức.", "Thỏ.", "Trùng amip.", "Trùng giày."], 1, "t5", "Thỏ (thú) có ống tiêu hoá. Thuỷ tức có túi tiêu hoá; trùng amip, trùng giày chưa có cơ quan tiêu hoá."],
+    ["Một số bệnh về đường tiêu hóa?", ["Viêm loét dạ dày, ung thư đại tràng…", "Viêm thấp khớp, viêm não…", "Lupus ban đỏ, teo cơ gen-ta…", "Đao, gút…"], 0, "t5", "Viêm loét dạ dày, ung thư đại tràng là các bệnh về đường tiêu hoá (xem tự luận câu 2). Các phương án khác là bệnh của hệ cơ xương, thần kinh, miễn dịch hoặc bệnh di truyền, chuyển hoá."],
+    ["Quá trình nào giúp động vật biến đổi thức ăn thành các phân tử nhỏ mà cơ thể có thể hấp thụ được?", ["Sinh sản.", "Hô hấp.", "Lấy thức ăn.", "Tiêu hóa thức ăn."], 3, "t5", "Tiêu hoá thức ăn là quá trình biến đổi thức ăn thành các phân tử nhỏ mà cơ thể hấp thụ được."],
+    ["Động vật nào sử dụng phương thức \"ăn hút\" để lấy thức ăn?", ["Sư tử săn mồi và cắn xé thịt.", "Chim dùng mỏ để mổ thức ăn.", "Cá ăn lọc thức ăn từ nước.", "Nhện hút dịch từ con mồi."], 3, "t5", "Nhện hút dịch từ con mồi → ăn hút. Sư tử là săn mồi, chim mổ thức ăn, cá lọc thức ăn từ nước là ăn lọc."],
+    ["Vì sao sử dụng thực phẩm sạch có thể giúp hạn chế các bệnh lây truyền qua đường tiêu hóa?", ["Vì thực phẩm sạch luôn chứa nhiều năng lượng hơn thực phẩm khác.", "Vì thực phẩm sạch giúp giảm nguy cơ đưa vi sinh vật gây bệnh vào cơ thể.", "Vì thực phẩm sạch làm dạ dày không cần tiết dịch tiêu hóa.", "Vì thực phẩm sạch ngăn cơ thể hấp thụ nước."], 1, "t5", "Vai trò của thực phẩm sạch: giảm nguy cơ đưa vi sinh vật gây bệnh, chất độc vào cơ thể qua đường ăn uống."],
+    ["Hô hấp ở động vật có vai trò như thế nào đối với hoạt động sống của cơ thể?", ["Lấy O₂, thải CO₂ và phân giải chất hữu cơ để tạo ATP.", "Lấy nước, thải chất cặn bã và điều hòa áp suất thẩm thấu.", "Lấy chất dinh dưỡng, vận chuyển và tổng hợp chất hữu cơ.", "Tiếp nhận kích thích, xử lí thông tin và điều khiển vận động."], 0, "t6", "Vai trò của hô hấp ở động vật gồm: trao đổi khí với môi trường (lấy O₂, thải CO₂) và hô hấp tế bào (phân giải chất hữu cơ tạo ATP)."],
+    ["Động vật nào có cơ quan trao đổi khí là phổi?", ["Giun đất.", "Cào cào.", "Cá chép.", "Thỏ."], 3, "t6", "Thỏ (thú) trao đổi khí bằng phổi. Giun đất qua bề mặt cơ thể, cào cào qua hệ thống ống khí, cá chép qua mang."],
+    ["Các chất hữu cơ (đường, axit amin…) được vận chuyển trong cây theo:", ["Dòng mạch gỗ.", "Dòng mạch rây.", "Dòng khuếch tán.", "Dòng ngược chiều."], 1, "t2", "Chất hữu cơ được vận chuyển trong mạch rây để cung cấp cho các hoạt động sống và dự trữ trong cây."],
+    ["Loại động vật nào có hệ thống mao mạch trên phiến mang giúp trao đổi khí O₂ và CO₂ với dòng nước?", ["Thân mềm.", "Thú.", "Lưỡng cư.", "Cá xương."], 3, "t6", "Cá xương trao đổi khí qua mang: hệ thống mao mạch dày đặc trên phiến mang trao đổi O₂ và CO₂ với dòng nước chảy qua."],
+    ["Động vật nào trao đổi khí qua hệ thống ống khí?", ["Côn trùng và một số chân khớp sống trên cạn.", "Lưỡng cư.", "Cá xương.", "Giun dẹp."], 0, "t6", "Côn trùng (cào cào, châu chấu, ong, bướm…) và một số chân khớp trên cạn trao đổi khí qua hệ thống ống khí."],
+    ["Những hình thức trao đổi khí ở động vật?", ["Qua da, phổi, ống khí, mang, bề mặt cơ thể.", "Qua da, phổi, ống khí, mang, tua khí.", "Qua da, phổi, ống khí, mang.", "Qua da, phổi, ống khí, mang, lông."], 2, "t6", "Theo đáp án đề cương là C. Các hình thức trao đổi khí ở động vật: qua bề mặt cơ thể (da), hệ thống ống khí, mang và phổi. Trao đổi khí \"qua da\" chính là trao đổi qua bề mặt cơ thể nên phương án A bị lặp; \"tua khí\", \"lông\" không phải bề mặt trao đổi khí."],
+    ["Vai trò chủ yếu của hô hấp ở động vật là gì?", ["Cung cấp oxygen cho tế bào và thải carbon dioxide ra môi trường.", "Tạo chất hữu cơ từ carbon dioxide và nước.", "Vận chuyển chất dinh dưỡng từ ruột đến các tế bào.", "Điều hòa lượng nước trong cơ thể."], 0, "t6", "Hô hấp ở động vật cung cấp O₂ cho tế bào và thải CO₂ ra môi trường. Tạo chất hữu cơ từ CO₂ và nước là quang hợp; vận chuyển chất dinh dưỡng là chức năng của hệ tuần hoàn."],
+    ["Trao đổi khí giữa cơ thể động vật và môi trường là quá trình nào?", ["Sự vận chuyển oxygen và carbon dioxide giữa các tế bào.", "Sự lấy oxygen từ môi trường vào cơ thể và thải carbon dioxide từ cơ thể ra môi trường.", "Sự phân giải chất hữu cơ trong tế bào để tạo ATP.", "Sự vận chuyển chất dinh dưỡng từ máu đến các cơ quan."], 1, "t6", "Trao đổi khí với môi trường: lấy O₂ từ môi trường vào cơ thể và thải CO₂ ra môi trường. Phân giải chất hữu cơ tạo ATP là hô hấp tế bào."],
+    ["Động vật trao đổi khí qua bề mặt cơ thể là?", ["Mèo.", "Giun đất.", "Cá.", "Chuồn chuồn."], 1, "t6", "Giun đất trao đổi khí qua bề mặt cơ thể (da ẩm). Mèo – phổi, cá – mang, chuồn chuồn – ống khí."],
+    ["Hệ tuần hoàn ở động vật bao gồm các thành phần nào sau đây?", ["Dịch mô, phổi, mao mạch.", "Dịch tuần hoàn, tim, hệ thống mạch máu.", "Hệ thống cơ, tĩnh mạch, dịch bạch huyết.", "Máu, hệ thần kinh, động mạch."], 1, "t7", "Hệ tuần hoàn gồm 3 thành phần: dịch tuần hoàn, tim và hệ thống mạch máu."],
+    ["Bộ phận nào có vai trò bơm máu đi khắp cơ thể?", ["Máu.", "Mạch máu.", "Tim.", "Phổi."], 2, "t7", "Tim co bóp, bơm (đẩy và hút) máu đi khắp cơ thể."],
+    ["Chức năng chính của hệ tuần hoàn là gì?", ["Tiêu hóa và hấp thụ thức ăn.", "Vận chuyển các chất trong cơ thể.", "Trao đổi khí với môi trường.", "Bài tiết chất thải ra ngoài."], 1, "t7", "Hệ tuần hoàn là hệ vận chuyển các chất trong cơ thể (O₂, CO₂, chất dinh dưỡng, chất thải…)."],
+    ["Chức năng chính của tim trong hệ tuần hoàn là gì?", ["Dẫn truyền tín hiệu thần kinh đến các cơ quan.", "Đẩy và hút máu, tạo động lực lưu thông máu.", "Lọc các chất độc trong máu.", "Dự trữ năng lượng cho cơ thể."], 1, "t7", "Tim hoạt động như một cái bơm: đẩy và hút máu, tạo động lực cho máu lưu thông trong hệ mạch."],
+    ["Hệ tuần hoàn có hai dạng là:", ["Hệ tuần hoàn hở và hệ tuần hoàn kép.", "Hệ tuần hoàn đơn và hệ tuần hoàn hở.", "Hệ tuần hoàn kín và hệ tuần hoàn kép.", "Hệ tuần hoàn hở và hệ tuần hoàn kín."], 3, "t7", "Hai dạng hệ tuần hoàn: tuần hoàn hở và tuần hoàn kín. Tuần hoàn kín lại chia thành tuần hoàn đơn và tuần hoàn kép."],
+    ["Chức năng của van tim?", ["Cho máu đi qua theo hai chiều.", "Đóng mở theo nhịp đẩy của tim.", "Ngăn không cho máu đi qua.", "Cho máu đi qua theo một chiều."], 3, "t7", "Van tim chỉ cho máu đi theo một chiều, ngăn máu chảy ngược."],
+    ["Đâu không phải là ưu điểm của tuần hoàn kín so với tuần hoàn hở?", ["Tim hoạt động không tiêu tốn năng lượng.", "Vận chuyển máu ở động mạch với tốc độ cao hơn.", "Máu trao đổi chất với tế bào hiệu quả hơn.", "Áp lực máu trong lòng mạch cao nên vận chuyển xa hơn."], 0, "t7", "Tim luôn tiêu tốn năng lượng khi co bóp, nên A sai – không phải ưu điểm. B, C, D đều là ưu điểm của tuần hoàn kín (máu chảy trong mạch với áp lực cao, tốc độ nhanh, trao đổi chất hiệu quả)."]
+  ],
+  tf: [
+    ["Trong các nhận định sau đây về cân bằng nước, nhận định nào đúng, nhận định nào sai?", "t2", [
+      ["Cây sẽ bị ngập úng nếu hấp thụ quá nhiều nước mà không thể thải ra ngoài.", false, "Sai – ngập úng xảy ra khi đất ngập nước kéo dài làm rễ thiếu O₂, không hô hấp được nên rễ bị tổn thương/chết."],
+      ["Việc tưới tiêu phải điều chỉnh theo nhu cầu nước của cây và điều kiện khí hậu.", true, "Đúng – tưới tiêu hợp lí phải dựa vào nhu cầu nước của cây và điều kiện khí hậu."],
+      ["Cây sẽ bị héo nếu mất quá nhiều nước và không hấp thụ đủ nước.", true, "Đúng – khi lượng nước thoát ra lớn hơn lượng nước hút vào, cây mất cân bằng nước và bị héo."],
+      ["Tưới tiêu hợp lý không ảnh hưởng đến quá trình duy trì cân bằng nước trong cây.", false, "Sai – tưới tiêu hợp lí ảnh hưởng trực tiếp, giúp duy trì cân bằng nước trong cây."]
+    ]],
+    ["Trong các nhận định sau đây về trao đổi khoáng ở thực vật, nhận định nào đúng, nhận định nào sai?", "t2", [
+      ["Bón phân hợp lý giúp cây hấp thụ khoáng hiệu quả hơn.", true, "Đúng – phân bón cung cấp khoáng cho cây; bón hợp lí giúp cây hấp thụ hiệu quả, tăng năng suất."],
+      ["Rễ cây là cơ quan chủ yếu hấp thụ các ion khoáng từ đất.", true, "Đúng – rễ (tế bào lông hút) là cơ quan hấp thụ nước và ion khoáng chủ yếu."],
+      ["Cây chỉ cần hấp thụ khoáng vào một thời điểm nhất định trong ngày.", false, "Sai – cây hấp thụ khoáng liên tục tuỳ theo nhu cầu sinh trưởng và phát triển."],
+      ["Thiếu ion khoáng cần thiết có thể làm cây sinh trưởng và phát triển kém.", true, "Đúng – thiếu khoáng, cây có biểu hiện bệnh lí và sinh trưởng, phát triển kém."]
+    ]],
+    ["Trong các nhận định sau đây về tiêu hóa ở động vật, nhận định nào đúng, nhận định nào sai?", "t5", [
+      ["Ruột non là nơi hấp thụ chủ yếu các chất dinh dưỡng.", true, "Đúng – ruột non là nơi hấp thụ chủ yếu các chất dinh dưỡng."],
+      ["Tiêu hóa hóa học là quá trình enzyme phân giải thức ăn.", true, "Đúng – tiêu hoá hoá học là quá trình enzyme tiêu hoá phân giải thức ăn thành chất đơn giản."],
+      ["Thức ăn sau tiêu hóa không cần được hấp thụ vào cơ thể.", false, "Sai – chất dinh dưỡng sau tiêu hoá phải được hấp thụ vào máu/bạch huyết để cung cấp cho tế bào."],
+      ["Tiêu hóa cơ học giúp làm nhỏ thức ăn.", true, "Đúng – tiêu hoá cơ học (nhai, co bóp…) làm nhỏ thức ăn."]
+    ]],
+    ["Trong các nhận định sau đây về tiêu hóa ở động vật, nhận định nào đúng, nhận định nào sai?", "t5", [
+      ["Tiêu hóa chỉ diễn ra ở động vật ăn thịt.", false, "Sai – tiêu hoá diễn ra ở mọi nhóm động vật (ăn thực vật, ăn thịt, ăn tạp…)."],
+      ["Mọi động vật đều có hệ tiêu hóa hoàn chỉnh giống nhau.", false, "Sai – các nhóm động vật có cấu tạo cơ quan tiêu hoá khác nhau (chưa có cơ quan tiêu hoá, có túi tiêu hoá, có ống tiêu hoá)."],
+      ["Tiêu hóa giúp cơ thể hấp thụ được các chất dinh dưỡng từ thức ăn.", true, "Đúng – tiêu hoá biến đổi thức ăn thành chất đơn giản để cơ thể hấp thụ được."],
+      ["Enzyme tiêu hóa có vai trò quan trọng trong quá trình tiêu hóa thức ăn.", true, "Đúng – enzyme tiêu hoá phân giải thức ăn (tiêu hoá hoá học)."]
+    ]]
+  ],
+  sa: [
+    ["Ở động vật, bộ phận thực hiện trao đổi khí với môi trường gọi là bề mặt trao đổi khí, bề mặt trao đổi khí là cơ quan chuyên hóa như da, mang, phổi, hệ thống ống khí, bề mặt cơ thể. Có bao nhiêu sinh vật sau có bề mặt trao đổi khí qua hệ thống ống khí: Cào cào, cá xương, thằn lằn, chim, ong, bướm, thỏ, giun dẹp, châu chấu?", "4", "t6", "Gồm 4 loài côn trùng: cào cào, ong, bướm, châu chấu. (Cá xương – mang; thằn lằn, chim, thỏ – phổi; giun dẹp – bề mặt cơ thể.)"],
+    ["Trong quá trình sống của cơ thể người, việc ăn uống hằng ngày giúp cơ thể sinh trưởng và phát triển, tuy nhiên việc ăn uống không khoa học, ăn thực phẩm không đảm bảo có thể dẫn đến một số bệnh: Tiêu chảy, viêm phổi, loét dạ dày, ung thư đại tràng, sỏi thận, ung thư khí quản, trào ngược dạ dày – thực quản. Có bao nhiêu bệnh trên liên quan đến hệ hô hấp?", "2", "t6", "Gồm 2 bệnh: viêm phổi, ung thư khí quản."],
+    ["Khi nghiên cứu các yếu tố ngoại cảnh ảnh hưởng đến quá trình quang hợp ở thực vật, người ta xét các yếu tố sau: cường độ ánh sáng, nồng độ CO₂, nhiệt độ, độ ẩm không khí, độ pH của môi trường, hàm lượng diệp lục trong lá và nồng độ O₂. Có bao nhiêu yếu tố ngoại cảnh trong số các yếu tố trên có ảnh hưởng đến cường độ quang hợp của cây xanh?", "6", "t3", "Gồm 6 yếu tố ngoại cảnh: cường độ ánh sáng, nồng độ CO₂, nhiệt độ, độ ẩm không khí, độ pH môi trường, nồng độ O₂. Loại \"hàm lượng diệp lục trong lá\" vì đó là yếu tố bên trong (nội cảnh)."],
+    ["Khi trình bày về ảnh hưởng của các yếu tố ngoại cảnh đến quang hợp: Ánh sáng, nồng độ CO₂, độ ẩm, nhiệt độ, độ pH, nồng độ O₂. Có bao nhiêu yếu tố trên ảnh hưởng đến quang hợp ở thực vật?", "6", "t3", "Cả 6 yếu tố ngoại cảnh đều ảnh hưởng: ánh sáng, nồng độ CO₂, độ ẩm, nhiệt độ, độ pH, nồng độ O₂."],
+    ["Trong quá trình sống của cơ thể người, việc ăn uống hằng ngày giúp cơ thể sinh trưởng và phát triển, tuy nhiên việc ăn uống không khoa học, ăn thực phẩm không đảm bảo có thể dẫn đến một số bệnh: tiêu chảy, viêm phổi, loét dạ dày, ung thư đại tràng, sỏi thận, trào ngược dạ dày – thực quản. Có bao nhiêu bệnh trên liên quan đến hệ tiêu hóa?", "4", "t5", "Gồm 4 bệnh: tiêu chảy, loét dạ dày, ung thư đại tràng, trào ngược dạ dày – thực quản. (Viêm phổi – hô hấp; sỏi thận – bài tiết.)"],
+    ["Ở động vật, bộ phận thực hiện trao đổi khí với môi trường gọi là bề mặt trao đổi khí, bề mặt trao đổi khí là cơ quan chuyên hóa như da, mang, phổi, hệ thống ống khí, bề mặt cơ thể. Có bao nhiêu nhóm sinh vật sau có bề mặt trao đổi khí qua phổi: bướm, cá xương, bò sát, chim, san hô, thú, giun dẹp, tôm?", "3", "t6", "Gồm 3 nhóm: bò sát, chim, thú. (Bướm – ống khí; cá xương, tôm – mang; san hô, giun dẹp – bề mặt cơ thể.)"]
+  ],
+  es: [
+    ["Kể tên các giai đoạn của quá trình dinh dưỡng ở động vật.", "t5", ["Quá trình dinh dưỡng ở động vật gồm 4 giai đoạn:", "– <b>Lấy thức ăn</b>.", "– <b>Tiêu hoá thức ăn</b>.", "– <b>Hấp thụ chất dinh dưỡng</b>.", "– <b>Đồng hoá các chất</b>."]],
+    ["Kể tên các bệnh về đường tiêu hóa thường gặp ở người.", "t5", ["Một số bệnh về đường tiêu hoá thường gặp ở người:", "– Viêm loét dạ dày – tá tràng; trào ngược dạ dày – thực quản.", "– Viêm đại tràng; ung thư đại tràng.", "– Tiêu chảy; táo bón; nhiễm khuẩn đường ruột.", "– Hội chứng ruột kích thích; viêm ruột thừa; bệnh trĩ."]],
+    ["Trình bày những biện pháp phòng chống các bệnh tim mạch trong cuộc sống.", "t7", ["Các biện pháp phòng chống bệnh tim mạch:", "– Ăn đủ chất dinh dưỡng; <b>hạn chế ăn mặn</b>, thức ăn nhiều dầu mỡ.", "– <b>Tích cực vận động</b>, tập thể dục, thể thao phù hợp.", "– <b>Không hút thuốc lá, hạn chế rượu bia</b> và các chất kích thích.", "– <b>Khám sức khoẻ định kì</b>, theo dõi huyết áp, mỡ máu."]],
+    ["Trình bày những tác hại của việc lạm dụng rượu, bia đối với sức khỏe con người, đặc biệt là hệ tim mạch.", "t7", ["Tác hại của việc lạm dụng rượu, bia:", "– Gây ảnh hưởng xấu đến <b>gan, hệ thần kinh</b> và các cơ quan khác trong cơ thể.", "– Làm <b>tăng huyết áp</b>, tăng nguy cơ mắc bệnh tim mạch.", "– Có thể gây <b>rối loạn nhịp tim</b>, suy giảm chức năng hoạt động của tim.", "– Làm tăng nguy cơ <b>đột quỵ</b> và các biến chứng nguy hiểm khác."]]
+  ]
+},
+12: {
+  name: "Khối 12",
+  sub: "Di truyền phân tử và di truyền nhiễm sắc thể",
+  topics: {
+    d1: "DNA và cơ chế tái bản DNA",
+    d2: "Gene, truyền đạt thông tin di truyền và hệ gene",
+    d3: "Điều hoà biểu hiện gene",
+    d4: "Đột biến gene",
+    d5: "Công nghệ di truyền",
+    n1: "Cấu trúc và chức năng của nhiễm sắc thể",
+    n2: "Học thuyết di truyền của Mendel",
+    n3: "Mở rộng học thuyết Mendel",
+    n4: "Di truyền giới tính và liên kết với giới tính",
+    n5: "Liên kết gene và hoán vị gene",
+    n6: "Đột biến nhiễm sắc thể",
+    n7: "Di truyền học người và di truyền y học",
+    n8: "Di truyền gene ngoài nhân",
+    n9: "Thường biến và mức phản ứng"
+  },
+  mc: [
+    ["Thành phần cơ bản tạo nên phân tử DNA là gì?", ["Amino acid.", "Nucleotide.", "Lipid.", "Đường đơn."], 1, "d1", "DNA cấu tạo theo nguyên tắc đa phân, đơn phân là các nucleotide. Amino acid là đơn phân của protein."],
+    ["Loại liên kết nào giữ hai chuỗi đơn trong phân tử DNA lại với nhau?", ["Liên kết ion.", "Liên kết peptide.", "Liên kết hydrogen.", "Liên kết cộng hóa trị."], 2, "d1", "Hai mạch đơn của DNA liên kết với nhau bằng liên kết hydrogen giữa các base theo nguyên tắc bổ sung. Liên kết peptide là liên kết giữa các amino acid trong protein."],
+    ["Chức năng chính của gene cấu trúc là gì?", ["Quy định các RNA vận chuyển.", "Mã hóa enzyme hoặc các protein chức năng.", "Tạo ra các đoạn không hoạt động trong tế bào.", "Sản xuất các sản phẩm điều hòa."], 1, "d2", "Gene cấu trúc mang thông tin mã hoá enzyme hoặc các protein chức năng. Sản phẩm điều hoà là do gene điều hoà tạo ra."],
+    ["Sản phẩm do gene cấu trúc mã hóa thường có chức năng gì trong tế bào?", ["Vận chuyển amino acid đến ribosome.", "Điều hòa hoạt động biểu hiện của các gene.", "Tham gia cấu tạo tế bào và xúc tác các phản ứng sinh hóa.", "Dự trữ năng lượng cho các hoạt động của tế bào."], 2, "d2", "Protein do gene cấu trúc mã hoá tham gia cấu tạo tế bào và làm enzyme xúc tác các phản ứng sinh hoá. Vận chuyển amino acid là chức năng của tRNA; điều hoà là chức năng sản phẩm của gene điều hoà."],
+    ["Một đoạn của phân tử DNA mang thông tin quy định sản phẩm là chuỗi polypeptide hoặc RNA được gọi là", ["gene.", "anticodon.", "mã di truyền.", "codon."], 0, "d2", "Khái niệm gene: một đoạn DNA mang thông tin mã hoá cho một sản phẩm xác định là chuỗi polypeptide hoặc RNA."],
+    ["Khái niệm mã di truyền được hiểu là gì?", ["Một đoạn DNA tạo ra các protein.", "Trình tự nucleotide trên mRNA quy định chuỗi amino acid trong protein.", "Quá trình tổng hợp các protein trong tế bào.", "Một chuỗi RNA không mang mã hóa sản phẩm cụ thể."], 1, "d2", "Mã di truyền là trình tự nucleotide trên mRNA (theo bộ ba) quy định trình tự amino acid trong chuỗi polypeptide. Phương án A là khái niệm gene, C là quá trình dịch mã."],
+    ["Ý nghĩa của việc điều hòa biểu hiện gene đối với tế bào là gì?", ["Giúp tế bào phát triển nhanh mà không cần kiểm soát.", "Đảm bảo lượng sản phẩm của gene phù hợp với nhu cầu của tế bào tại từng thời điểm.", "Tăng cường tốc độ phân chia tế bào.", "Loại bỏ các sản phẩm gene không còn chức năng."], 1, "d3", "Điều hoà biểu hiện gene giúp tế bào tạo ra lượng sản phẩm phù hợp với nhu cầu ở từng thời điểm, tránh lãng phí."],
+    ["Điều hòa biểu hiện gene đóng vai trò gì trong sự phát triển của cơ thể sinh vật?", ["Đảm bảo sự hoạt động đồng thời của các gene trong mọi giai đoạn sống.", "Giúp các gene biểu hiện đúng lúc, đúng nơi để phù hợp với từng giai đoạn phát triển.", "Ngăn cản sự biểu hiện của toàn bộ các gene trong một số giai đoạn nhất định.", "Kích hoạt hoạt động ngẫu nhiên của gene mà không theo quy luật."], 1, "d3", "Trong quá trình phát triển cá thể, điều hoà biểu hiện gene giúp các gene biểu hiện đúng lúc, đúng nơi, phù hợp với từng giai đoạn phát triển."],
+    ["Một ứng dụng thực tiễn của điều hòa biểu hiện gene trong nông nghiệp là gì?", ["Tạo ra các loại cây trồng không cần ánh sáng để phát triển.", "Phát triển cây trồng có khả năng chống chịu sâu bệnh hiệu quả.", "Tạo ra các giống cây trồng chỉ cần sinh sản vô tính.", "Phát triển cây trồng có khả năng sống sót không cần nước."], 1, "d3", "Ứng dụng điều hoà biểu hiện gene trong nông nghiệp: tạo cây trồng chống chịu sâu bệnh hiệu quả. Các phương án còn lại phi thực tế (cây không thể sống thiếu ánh sáng, thiếu nước)."],
+    ["Đột biến gene là gì?", ["Sự thay đổi cấu trúc của nhiễm sắc thể.", "Sự biến đổi trong cấu trúc của gene do thay đổi một hoặc vài cặp nucleotide.", "Sự thay đổi số lượng nhiễm sắc thể.", "Sự tổ hợp lại các gene trong quá trình sinh sản."], 1, "d4", "Đột biến gene là những biến đổi trong cấu trúc của gene, liên quan đến một hoặc một số cặp nucleotide. A, C là đột biến nhiễm sắc thể; D là biến dị tổ hợp."],
+    ["Đặc điểm nào dưới đây đúng với đột biến gene?", ["Là sự biến đổi số lượng nhiễm sắc thể trong tế bào.", "Là sự thay đổi một hoặc một số cặp nucleotide trong cấu trúc DNA.", "Là sự sắp xếp lại vị trí của các gene trên nhiễm sắc thể.", "Là sự biểu hiện tính trạng khác nhau trong môi trường khác nhau."], 1, "d4", "Đột biến gene xảy ra ở cấp phân tử: thay đổi một hoặc một số cặp nucleotide. D là thường biến, C là đột biến cấu trúc NST."],
+    ["Yếu tố chính gây ra đột biến gene là gì?", ["Sự phân ly không đều của nhiễm sắc thể trong quá trình phân bào.", "Tác động của các tác nhân vật lý, hóa học hoặc sinh học gây biến đổi DNA.", "Sự tổ hợp lại các allele trong sinh sản hữu tính.", "Quá trình phân chia tế bào trong điều kiện tự nhiên."], 1, "d4", "Nguyên nhân gây đột biến gene: các tác nhân vật lí, hoá học, sinh học làm biến đổi DNA. Phân li không đều NST gây đột biến số lượng NST."],
+    ["Biến đổi gene là gì?", ["Sự lai tạo giống giữa các loài khác nhau.", "Sự thay đổi vật chất di truyền của sinh vật bằng kỹ thuật di truyền.", "Sự nhân bản một sinh vật giống hệt về mặt di truyền.", "Sự biến đổi môi trường sống để thích nghi."], 1, "d5", "Sinh vật biến đổi gene là sinh vật có vật chất di truyền được thay đổi bằng kĩ thuật di truyền (công nghệ gene)."],
+    ["Thành tựu nào sau đây là kết quả của việc tạo động vật biến đổi gene?", ["Lúa vàng giàu vitamin A.", "Cà chua chín chậm.", "Cừu sản xuất protein dược phẩm trong sữa.", "Ngô kháng sâu bệnh."], 2, "d5", "Cừu sản xuất protein dược phẩm trong sữa là động vật biến đổi gene. Lúa vàng, cà chua chín chậm, ngô kháng sâu là thực vật biến đổi gene."],
+    ["Quá trình nguyên phân có ý nghĩa gì trong nghiên cứu di truyền?", ["Tạo giao tử với bộ NST lưỡng bội.", "Tăng cường sự đa dạng di truyền của loài.", "Duy trì ổn định bộ NST trong tế bào của cơ thể.", "Làm giảm số lượng NST xuống một nửa trong giao tử."], 2, "n1", "Nguyên phân tạo ra các tế bào con có bộ NST giống hệt tế bào mẹ → duy trì ổn định bộ NST trong các tế bào của cơ thể. Giảm số NST xuống một nửa là đặc điểm của giảm phân."],
+    ["Ý nghĩa chính của quá trình thụ tinh trong nghiên cứu di truyền là gì?", ["Tạo ra các giao tử mang bộ NST đơn bội.", "Tạo hợp tử mang bộ NST lưỡng bội và kết hợp vật chất di truyền từ bố và mẹ.", "Tạo các tế bào con có bộ NST giống nhau và giống tế bào mẹ.", "Làm giảm số lượng NST trong tế bào sinh dục."], 1, "n1", "Thụ tinh kết hợp giao tử đực (n) và cái (n) tạo hợp tử 2n, khôi phục bộ NST lưỡng bội và tổ hợp vật chất di truyền của bố và mẹ."],
+    ["Mendel thực hiện các thí nghiệm của mình trên loại cây nào?", ["Lúa mì.", "Đậu Hà Lan.", "Cà chua.", "Ngô."], 1, "n2", "Mendel tiến hành thí nghiệm trên cây đậu Hà Lan."],
+    ["Lý do nào khiến Mendel chọn đậu Hà Lan làm đối tượng thí nghiệm?", ["Cây đậu Hà Lan có vòng đời dài và khó lai tạo.", "Cây đậu Hà Lan có nhiều tính trạng tương phản và dễ kiểm soát trong quá trình lai giống.", "Cây đậu Hà Lan không cần chăm sóc đặc biệt.", "Cây đậu Hà Lan là nguồn thực phẩm phổ biến thời đó."], 1, "n2", "Đậu Hà Lan có nhiều tính trạng tương phản dễ quan sát và dễ kiểm soát quá trình lai giống – rất thuận lợi cho nghiên cứu di truyền."],
+    ["Thí nghiệm của Mendel được thực hiện tại đâu?", ["Phòng thí nghiệm của Đại học Vienna.", "Một trang trại ở Anh.", "Vườn của tu viện tại Bruno, Áo (nay là Cộng hòa Séc).", "Vườn thực vật Hoàng gia, London."], 2, "n2", "Bối cảnh: Mendel tiến hành thí nghiệm trong khu vườn của tu viện ở Brno (Bruno), Áo – nay thuộc Cộng hoà Séc."],
+    ["Thời điểm Mendel thực hiện thí nghiệm, các nhà khoa học chưa biết đến:", ["Các quy luật của di truyền.", "Sự tồn tại của gene và nhiễm sắc thể.", "Phương pháp lai giống.", "Các tính trạng ở thực vật."], 1, "n2", "Khi Mendel làm thí nghiệm, khoa học chưa biết đến gene và nhiễm sắc thể. Các quy luật di truyền do chính Mendel phát hiện, đặt nền móng cho di truyền học hiện đại."],
+    ["Hiện tượng allele trội và allele lặn của cùng một gene cùng quy định tính trạng được gọi là gì?", ["Tương tác bổ trợ giữa các gene.", "Tương tác allele.", "Tương tác cộng gộp.", "Hiện tượng át chế."], 1, "n3", "Sản phẩm của các allele thuộc CÙNG một gene tác động qua lại quy định tính trạng → tương tác allele. Bổ trợ, cộng gộp, át chế là tương tác giữa các gene không allele."],
+    ["Khi hai gene không allele cùng quy định một tính trạng và sản phẩm của chúng bổ trợ nhau để tạo ra kiểu hình mới, hiện tượng này gọi là gì?", ["Tương tác bổ trợ.", "Tương tác át chế.", "Tương tác cộng gộp.", "Đồng trội."], 0, "n3", "Hai gene không allele có sản phẩm bổ sung cho nhau, tạo kiểu hình mới → tương tác bổ trợ."],
+    ["Trong tương tác át chế, một gene làm gì đối với gene khác?", ["Kích thích hoạt động của gene khác.", "Át chế hoạt động của gene khác, làm gen khác không biểu hiện.", "Tạo ra tính trạng mới không phụ thuộc vào gene khác.", "Bổ sung cho gene khác để tạo kiểu hình mới."], 1, "n3", "Tương tác át chế: gene này kìm hãm (át chế) hoạt động của gene khác không allele, làm gene bị át không biểu hiện kiểu hình."],
+    ["Trong hiện tượng cộng gộp, kiểu hình của tính trạng do:", ["một gene trội duy nhất quyết định.", "sự đóng góp ngang nhau từ các allele trội của nhiều gene không allele.", "một gene lặn làm át chế các gene khác.", "sự bổ sung của các gene lặn."], 1, "n3", "Tương tác cộng gộp: mỗi allele trội của các gene không allele đóng góp một phần ngang nhau vào sự biểu hiện tính trạng."],
+    ["Trong các thí nghiệm nghiên cứu di truyền, Morgan đã lựa chọn loài sinh vật nào làm đối tượng nghiên cứu?", ["Chuột bạch.", "Ruồi giấm.", "Đậu Hà Lan.", "Lúa mì."], 1, "n5", "Morgan chọn ruồi giấm (đề cương – Phần III câu 1, 2: ruồi giấm vòng đời ngắn, dễ nuôi, sinh sản nhanh, có 4 cặp NST, nhiều tính trạng dễ quan sát). Lưu ý: bảng đáp án gốc ghi \"D\" là lỗi đánh máy; đáp án đúng là B."],
+    ["Khái niệm di truyền liên kết với giới tính là gì?", ["Hiện tượng gene nằm trên nhiễm sắc thể thường quy định tính trạng.", "Hiện tượng gene nằm trên nhiễm sắc thể giới tính quy định tính trạng.", "Hiện tượng các gene phân ly độc lập.", "Hiện tượng các gene trội át chế các gene lặn."], 1, "n4", "Di truyền liên kết với giới tính là hiện tượng di truyền các tính trạng do gene nằm trên NST giới tính quy định."],
+    ["Nhiễm sắc thể giới tính là gì?", ["Loại nhiễm sắc thể mang tất cả các gene quy định tính trạng của cơ thể.", "Loại nhiễm sắc thể mang các gene quyết định giới tính và tính trạng liên quan đến giới tính.", "Nhiễm sắc thể chỉ có ở tế bào động vật.", "Nhiễm sắc thể quyết định các tính trạng thường."], 1, "n4", "NST giới tính là loại NST chứa các gene quy định giới tính và các gene quy định tính trạng liên kết với giới tính."],
+    ["Hiện tượng di truyền giới tính liên quan đến:", ["Các gene nằm trên nhiễm sắc thể giới tính.", "Sự phân ly độc lập của các nhiễm sắc thể thường.", "Sự tái tổ hợp gene ở các nhiễm sắc thể thường.", "Hiện tượng đột biến xảy ra trong tế bào sinh dục."], 0, "n4", "Giới tính được xác định bởi các gene nằm trên NST giới tính (thông qua sự phân li và tổ hợp của cặp NST giới tính)."],
+    ["Qua thí nghiệm trên ruồi giấm, Morgan đã chứng minh các gene nằm trên cùng một nhiễm sắc thể có đặc điểm gì?", ["Luôn phân li độc lập với nhau.", "Có xu hướng di truyền cùng nhau.", "Luôn xảy ra đột biến trong quá trình phân bào.", "Chỉ biểu hiện ở cơ thể cái."], 1, "n5", "Các gene nằm trên cùng một NST có xu hướng di truyền cùng nhau (liên kết gene) – phát hiện của Morgan."],
+    ["Thí nghiệm của Morgan giúp phát hiện hiện tượng gì?", ["Sự phân ly độc lập của các gene.", "Liên kết gene và hoán vị gene.", "Sự nhân đôi của DNA.", "Tái tổ hợp gene ngẫu nhiên."], 1, "n5", "Từ thí nghiệm trên ruồi giấm, Morgan phát hiện hiện tượng liên kết gene và hoán vị gene. Phân li độc lập là quy luật của Mendel."],
+    ["Nguyên nhân dẫn đến hiện tượng hoán vị gen là gì?", ["Sự trao đổi đoạn giữa các nhiễm sắc thể thường.", "Sự trao đổi đoạn giữa các nhiễm sắc thể tương đồng trong giảm phân.", "Sự phân chia không đều của tế bào.", "Đột biến xảy ra trong quá trình nguyên phân."], 1, "n5", "Cơ sở tế bào học của hoán vị gene: trao đổi chéo (trao đổi đoạn) giữa các NST tương đồng trong giảm phân."],
+    ["Hiện tượng liên kết gen xảy ra khi:", ["Các gene nằm trên các nhiễm sắc thể khác nhau.", "Các gene nằm trên cùng một nhiễm sắc thể và di truyền cùng nhau.", "Các gene nằm trên nhiễm sắc thể giới tính.", "Các gene trội lấn át gen lặn."], 1, "n5", "Liên kết gene: các gene cùng nằm trên một NST và di truyền cùng nhau. Gene trên các NST khác nhau thì phân li độc lập."],
+    ["Loại đột biến nhiễm sắc thể nào sau đây thường dẫn đến rối loạn phát triển hoặc gây chết ở sinh vật?", ["Đột biến gene.", "Đột biến số lượng hoặc cấu trúc nhiễm sắc thể.", "Thay đổi môi trường sống.", "Sự phân ly độc lập của nhiễm sắc thể."], 1, "n6", "Đột biến NST (gồm đột biến số lượng và đột biến cấu trúc) thường gây rối loạn phát triển hoặc gây chết. Đột biến gene không phải là đột biến NST."],
+    ["Hội chứng Down là kết quả của loại đột biến nào?", ["Mất đoạn nhiễm sắc thể.", "Lặp đoạn nhiễm sắc thể.", "Thừa một nhiễm sắc thể ở cặp số 21.", "Thiếu nhiễm sắc thể ở cặp giới tính."], 2, "n6", "Hội chứng Down do thừa một NST ở cặp số 21 (3 chiếc NST số 21) – một dạng đột biến số lượng NST."],
+    ["Di truyền học người là ngành khoa học nghiên cứu về:", ["các loài động vật bậc cao.", "cơ sở vật chất, cơ chế và quy luật di truyền của con người.", "phương pháp tạo giống cây trồng.", "quá trình tiến hóa của các loài."], 1, "n7", "Khái niệm: di truyền học người nghiên cứu cơ sở vật chất, cơ chế và quy luật di truyền ở người."],
+    ["Vai trò của di truyền y học là gì?", ["Phát hiện và điều trị các bệnh di truyền ở người.", "Tạo ra các giống cây trồng năng suất cao.", "Phân tích sự tiến hóa của con người.", "Giúp cải thiện môi trường sống."], 0, "n7", "Di truyền y học ứng dụng di truyền học vào y học: tìm nguyên nhân, phát hiện, phòng ngừa và điều trị bệnh di truyền ở người."],
+    ["Phép lai nào trong các phép lai sau đây đã giúp Correns phát hiện ra sự di truyền ngoài nhiễm sắc thể (di truyền ngoài nhân)?", ["Lai phân tích.", "Lai thuận nghịch.", "Lai tế bào.", "Lai cận huyết."], 1, "n8", "Correns dùng phép lai thuận nghịch: kết quả hai phép lai khác nhau và con luôn mang tính trạng của mẹ → phát hiện di truyền gene ngoài nhân."],
+    ["Gene ngoài nhân được tìm thấy ở:", ["Ti thể, lục lạp.", "Lục lạp, nhân tế bào.", "Ti thể, trung thể và nhân tế bào.", "Ti thể, lục lạp và ribosome."], 0, "n8", "Gene ngoài nhân nằm trong DNA của các bào quan ti thể và lục lạp (lạp thể)."],
+    ["Ở người, bệnh động kinh do đột biến điểm ở một gene nằm trong ti thể gây ra. Phát biểu nào sau đây là đúng khi nói về đặc điểm di truyền của bệnh này?", ["Bệnh này chỉ gặp ở nữ giới mà không gặp ở nam giới.", "Nếu mẹ bình thường, bố bị bệnh thì tất cả các con trai của họ đều bị bệnh.", "Nếu mẹ bình thường, bố bị bệnh thì tất cả con gái của họ đều bị bệnh.", "Nếu mẹ bị bệnh, bố không bị bệnh thì các con của họ đều bị bệnh."], 3, "n8", "Gene trong ti thể di truyền theo dòng mẹ (ti thể của hợp tử chủ yếu từ tế bào trứng). Vì vậy mẹ bị bệnh thì tất cả các con đều bị bệnh; bố bị bệnh không truyền cho con; bệnh gặp ở cả nam và nữ."],
+    ["Di truyền y học là khoa học nghiên cứu về", ["Các bệnh, tật di truyền.", "Bệnh truyền nhiễm.", "Bệnh nhiễm trùng.", "Rối loạn tâm thần."], 0, "n7", "Di truyền y học nghiên cứu các bệnh, tật di truyền ở người (mối liên hệ giữa gene và bệnh)."]
+  ],
+  tf: [
+    ["Nhiễm sắc thể có cấu trúc gồm DNA và protein, mang thông tin di truyền của sinh vật. Dưới tác động của các yếu tố bên trong và bên ngoài cơ thể, nhiễm sắc thể có thể bị đứt gãy hoặc sắp xếp lại các đoạn, làm thay đổi cấu trúc và ảnh hưởng đến hoạt động của gene. Hãy xác định các nhận định sau đúng hay sai:", "n6", [
+      ["Tia phóng xạ và hóa chất có thể gây đột biến cấu trúc nhiễm sắc thể.", true, "Đúng – các tác nhân vật lí (tia phóng xạ) và hoá học có thể làm NST đứt gãy, gây đột biến cấu trúc."],
+      ["Đột biến cấu trúc nhiễm sắc thể chỉ phát sinh do sai sót khi nhân đôi DNA.", false, "Sai – ngoài sai sót khi nhân đôi DNA, đột biến cấu trúc NST còn do tác nhân vật lí, hoá học (phóng xạ, hoá chất…)."],
+      ["Mất đoạn, lặp đoạn, đảo đoạn và chuyển đoạn là các dạng đột biến cấu trúc nhiễm sắc thể.", true, "Đúng – đây là 4 dạng đột biến cấu trúc NST."],
+      ["Đột biến cấu trúc nhiễm sắc thể chỉ ảnh hưởng đến quá trình giảm phân.", false, "Sai – đột biến cấu trúc NST làm thay đổi cấu trúc và ảnh hưởng đến hoạt động của gene; có thể xảy ra trong cả nguyên phân và giảm phân."]
+    ]],
+    ["Đột biến cấu trúc nhiễm sắc thể có thể phát sinh khi nhiễm sắc thể bị đứt gãy và các đoạn bị nối lại không đúng vị trí. Quá trình này có thể làm thay đổi số lượng, vị trí hoặc trật tự các gene trên nhiễm sắc thể. Hãy xác định các nhận định sau đúng hay sai:", "n6", [
+      ["Sai sót khi nhân đôi DNA hoặc tác động của bức xạ có thể gây đột biến cấu trúc nhiễm sắc thể.", true, "Đúng – đây là các nguyên nhân gây đột biến cấu trúc NST."],
+      ["Nhiễm sắc thể bị đứt và nối lại sai có thể gây mất đoạn hoặc lặp đoạn.", true, "Đúng – NST đứt gãy, nối lại sai vị trí có thể làm mất hoặc lặp một đoạn."],
+      ["Đột biến cấu trúc nhiễm sắc thể chỉ xảy ra trong giảm phân, không xảy ra trong nguyên phân.", false, "Sai – đột biến cấu trúc NST có thể xảy ra trong cả nguyên phân và giảm phân."],
+      ["Đảo đoạn và chuyển đoạn có thể làm thay đổi trật tự gene trên nhiễm sắc thể.", true, "Đúng – đảo đoạn, chuyển đoạn làm thay đổi vị trí, trật tự các gene trên NST."]
+    ]],
+    ["Liệu pháp gene là một hướng ứng dụng công nghệ gene trong y học, nhằm can thiệp vào vật chất di truyền của tế bào để hỗ trợ điều trị bệnh. Phương pháp này có thể bổ sung, thay thế hoặc sửa chữa gene bị lỗi, góp phần cải thiện chức năng tế bào. Hãy xác định các nhận định sau đúng hay sai:", "n7", [
+      ["Liệu pháp gene có thể thay thế gene bị lỗi bằng gene bình thường.", true, "Đúng – liệu pháp gene có thể bổ sung, thay thế hoặc sửa chữa gene bị lỗi."],
+      ["Liệu pháp gene chỉ áp dụng cho bệnh do đột biến điểm ở một gene.", false, "Sai – liệu pháp gene can thiệp vào gene bị lỗi bằng nhiều cách (bổ sung, thay thế, sửa chữa), không chỉ giới hạn ở đột biến điểm."],
+      ["Liệu pháp gene có thể điều trị tất cả các bệnh di truyền, kể cả bệnh do bất thường nhiễm sắc thể.", false, "Sai – liệu pháp gene mới đang được nghiên cứu và ứng dụng cho một số bệnh, chưa thể điều trị tất cả bệnh di truyền, nhất là bệnh do bất thường NST."],
+      ["Liệu pháp gene đang được nghiên cứu và ứng dụng trong điều trị một số bệnh di truyền.", true, "Đúng."]
+    ]],
+    ["Ngoài DNA trong nhân, một số bào quan như ti thể và lục lạp cũng chứa DNA riêng. Các gene nằm trong những bào quan này được gọi là gene ngoài nhân, có khả năng quy định một số tính trạng và có đặc điểm di truyền khác với gene trong nhân. Hãy xác định các nhận định sau đúng hay sai:", "n8", [
+      ["Gene ngoài nhân chủ yếu di truyền theo dòng mẹ.", true, "Đúng – gene ngoài nhân di truyền theo dòng mẹ (tế bào chất của hợp tử chủ yếu từ trứng)."],
+      ["Gene ngoài nhân được truyền từ bố và mẹ với tỉ lệ ngang nhau.", false, "Sai – gene ngoài nhân di truyền theo dòng mẹ, không chia đều từ bố và mẹ."],
+      ["DNA ngoài nhân được tìm thấy trong ti thể và lục lạp.", true, "Đúng."],
+      ["Gene ngoài nhân không ảnh hưởng đến các tính trạng của sinh vật.", false, "Sai – gene ngoài nhân có khả năng quy định một số tính trạng (ví dụ bệnh động kinh do gene ti thể)."]
+    ]],
+    ["Gene ngoài nhân có vai trò trong hoạt động của ti thể và lục lạp, đồng thời góp phần tạo nên những đặc điểm di truyền của sinh vật. Việc nghiên cứu các gene này có ý nghĩa trong y học, công nghệ sinh học và tìm hiểu mối quan hệ tiến hóa giữa các loài. Hãy xác định các nhận định sau đúng hay sai:", "n8", [
+      ["Nghiên cứu gene ti thể giúp phát hiện một số bệnh di truyền.", true, "Đúng – có những bệnh di truyền do gene ti thể gây ra."],
+      ["Gene ngoài nhân có thể được ứng dụng trong công nghệ tạo sinh vật biến đổi gene.", true, "Đúng – đây là một ứng dụng của gene ngoài nhân trong công nghệ sinh học."],
+      ["Gene ngoài nhân không có giá trị trong nghiên cứu tiến hóa vì không thay đổi qua các thế hệ.", false, "Sai – DNA ti thể và lục lạp có sự khác biệt giữa các loài nên có giá trị trong nghiên cứu quan hệ tiến hoá."],
+      ["Sự khác biệt DNA ti thể và lục lạp giúp nghiên cứu quan hệ di truyền giữa các loài.", true, "Đúng."]
+    ]],
+    ["Ở sinh vật, cùng một kiểu gene có thể biểu hiện thành những kiểu hình khác nhau khi sống trong các điều kiện môi trường khác nhau. Mức phản ứng thể hiện giới hạn thường biến của một kiểu gene trước những thay đổi của môi trường. Việc hiểu rõ các đặc điểm này có ý nghĩa trong sản xuất nông nghiệp và chăn nuôi. Hãy xác định các nhận định sau đúng hay sai:", "n9", [
+      ["Hiểu biết về thường biến và mức phản ứng giúp lựa chọn giống phù hợp với môi trường.", true, "Đúng – giúp chọn giống phù hợp với điều kiện môi trường sản xuất."],
+      ["Thường biến làm thay đổi kiểu gene và không chịu ảnh hưởng của môi trường.", false, "Sai – thường biến là sự biến đổi kiểu hình của cùng một kiểu gene do môi trường thay đổi; kiểu gene không thay đổi."],
+      ["Mức phản ứng được ứng dụng để điều chỉnh kỹ thuật trồng trọt, chăn nuôi nhằm nâng cao năng suất.", true, "Đúng."],
+      ["Thường biến không có giá trị trong chọn giống vì không làm thay đổi kiểu gene.", false, "Sai – hiểu biết về thường biến và mức phản ứng có ý nghĩa trong sản xuất và chọn giống (như ý a, c)."]
+    ]]
+  ],
+  sa: [
+    ["Morgan sử dụng ruồi giấm để nghiên cứu cơ chế di truyền và mối quan hệ giữa gene với nhiễm sắc thể. Cho các nhận định sau:<br>I. Morgan tiến hành thí nghiệm vào đầu thế kỉ XX.<br>II. Ruồi giấm là đối tượng nghiên cứu của Morgan.<br>III. Thí nghiệm của Morgan bác bỏ hoàn toàn quy luật Mendel.<br>IV. Ruồi giấm có vòng đời ngắn, dễ nuôi và sinh sản nhanh.<br>V. Nghiên cứu của Morgan góp phần chứng minh hiện tượng liên kết gene.<br>Có bao nhiêu nhận định đúng?", "4", "n5", "Các ý đúng: I, II, IV, V → 4. Ý III sai: Morgan không bác bỏ quy luật Mendel mà bổ sung (phát hiện liên kết gene, hoán vị gene)."],
+    ["Ruồi giấm được Morgan lựa chọn làm đối tượng nghiên cứu di truyền nhờ có nhiều đặc điểm thuận lợi. Xét các nhận định sau:<br>I. Ruồi giấm có vòng đời dài.<br>II. Có nhiều tính trạng dễ quan sát như màu mắt, hình dạng cánh.<br>III. Ruồi giấm có 4 cặp nhiễm sắc thể.<br>IV. Ruồi giấm sinh sản nhanh, dễ nuôi trong phòng thí nghiệm.<br>V. Cơ chế di truyền của ruồi giấm hoàn toàn giống con người.<br>Có bao nhiêu nhận định đúng?", "3", "n5", "Các ý đúng: II, III, IV → 3. Ý I sai (ruồi giấm có vòng đời ngắn); ý V sai (không hoàn toàn giống con người)."],
+    ["Hoán vị gene xảy ra do trao đổi chéo giữa các nhiễm sắc thể tương đồng trong giảm phân. Hiện tượng này có ý nghĩa quan trọng đối với di truyền và chọn giống. Xét các nhận định sau:<br>I. Tạo ra các tổ hợp allele mới.<br>II. Là nguyên nhân chủ yếu gây đột biến gene.<br>III. Góp phần tăng biến dị di truyền.<br>IV. Xảy ra ở tất cả các loài sinh vật.<br>V. Là cơ sở để xây dựng bản đồ di truyền.<br>Có bao nhiêu nhận định đúng?", "3", "n5", "Các ý đúng: I, III, V → 3. Ý II sai (hoán vị gene tạo biến dị tổ hợp, không gây đột biến gene); ý IV sai (không xảy ra ở tất cả các loài)."],
+    ["Đột biến nhiễm sắc thể làm thay đổi cấu trúc hoặc số lượng nhiễm sắc thể, tạo ra những biến đổi di truyền có thể ảnh hưởng đến quá trình tiến hóa. Xét các nhận định sau:<br>I. Cung cấp nguyên liệu cho chọn lọc tự nhiên.<br>II. Luôn gây hại cho sinh vật.<br>III. Đột biến đa bội có thể góp phần hình thành loài mới ở thực vật.<br>IV. Giúp duy trì ổn định bộ nhiễm sắc thể của quần thể.<br>V. Góp phần làm tăng đa dạng di truyền.<br>Có bao nhiêu nhận định đúng?", "3", "n6", "Các ý đúng: I, III, V → 3. Ý II sai (không phải luôn gây hại); ý IV sai (đột biến làm thay đổi bộ NST chứ không duy trì ổn định)."],
+    ["Di truyền học người nghiên cứu cơ sở vật chất, cơ chế và quy luật di truyền ở người. Những nghiên cứu này có ý nghĩa trong việc tìm hiểu đặc điểm và sức khỏe con người. Xét các nhận định sau:<br>I. Nghiên cứu cơ chế di truyền và biến dị ở người.<br>II. Chỉ nghiên cứu các gene nằm trên nhiễm sắc thể giới tính.<br>III. Giúp giải thích cơ chế di truyền của các bệnh ở người.<br>IV. Cung cấp thông tin phục vụ chăm sóc sức khỏe con người.<br>V. Nghiên cứu ảnh hưởng của cả di truyền và môi trường.<br>Có bao nhiêu nhận định đúng?", "4", "n7", "Các ý đúng: I, III, IV, V → 4. Ý II sai vì di truyền học người nghiên cứu cả gene trên NST thường, không chỉ NST giới tính."],
+    ["Di truyền y học nghiên cứu mối liên hệ giữa gene và bệnh ở người, góp phần phát hiện nguyên nhân di truyền và hỗ trợ phòng, chẩn đoán, điều trị bệnh. Xét các nhận định sau:<br>I. Nghiên cứu mối liên hệ giữa gene và bệnh ở người.<br>II. Là một lĩnh vực ứng dụng của di truyền học trong y học.<br>III. Chỉ có vai trò trong chẩn đoán bệnh di truyền.<br>IV. Giúp xác định nguyên nhân di truyền của một số bệnh.<br>V. Là phương pháp duy nhất để phòng bệnh di truyền.<br>Có bao nhiêu nhận định đúng?", "3", "n7", "Các ý đúng: I, II, IV → 3. Ý III sai (còn hỗ trợ phòng và điều trị bệnh); ý V sai (không phải phương pháp duy nhất)."],
+    ["Công nghệ gene được ứng dụng trong y học, nông nghiệp và bảo vệ môi trường. Xét các thành tựu sau:<br>I. Sản xuất insulin tái tổ hợp.<br>II. Tạo vi khuẩn biến đổi gene phân hủy chất thải hữu cơ.<br>III. Tạo cây trồng biến đổi gene kháng sâu bệnh.<br>IV. Sản xuất vaccine bằng công nghệ DNA tái tổ hợp.<br>V. Sản xuất hormone tăng trưởng bằng công nghệ DNA tái tổ hợp.<br>Có bao nhiêu thành tựu thuộc công nghệ gene?", "5", "d5", "Cả 5 thành tựu đều thuộc công nghệ gene (công nghệ DNA tái tổ hợp, tạo sinh vật biến đổi gene)."],
+    ["Sinh vật biến đổi gene được tạo ra bằng kỹ thuật di truyền nhằm bổ sung hoặc thay đổi đặc tính mong muốn. Xét các nhận định sau:<br>I. Cây trồng biến đổi gene có thể kháng sâu bệnh.<br>II. Động vật biến đổi gene chủ yếu được tạo bằng lai giống truyền thống.<br>III. Sinh vật biến đổi gene luôn có năng suất thấp.<br>IV. Tất cả cây trồng biến đổi gene đều được phép sử dụng làm thực phẩm.<br>V. Biến đổi gene không thể cải thiện năng suất cây trồng.<br>Có bao nhiêu nhận định đúng?", "1", "d5", "Chỉ ý I đúng → 1. Ý II sai (tạo bằng kĩ thuật di truyền, không phải lai giống truyền thống); III, V sai (biến đổi gene có thể nâng cao năng suất); IV sai (không phải tất cả đều được phép dùng làm thực phẩm)."],
+    ["Công nghệ gene được ứng dụng để tạo ra giống cây trồng, vật nuôi có đặc tính mong muốn, góp phần nâng cao hiệu quả sản xuất. Xét các nhận định sau:<br>I. Tạo cây trồng có khả năng chịu hạn, chịu mặn.<br>II. Đưa gene ngoại lai vào phôi là một phương pháp tạo động vật biến đổi gene.<br>III. Sinh vật biến đổi gene luôn gây hại cho sức khỏe con người.<br>IV. Tạo giống cây trồng có hàm lượng dinh dưỡng cao hơn.<br>V. Công nghệ gene có thể rút ngắn thời gian đưa gene mong muốn vào giống cây trồng so với lai tạo truyền thống.<br>Có bao nhiêu nhận định đúng?", "4", "d5", "Các ý đúng: I, II, IV, V → 4. Ý III sai: không phải sinh vật biến đổi gene nào cũng gây hại."]
+  ],
+  es: []
+}
+};
+const EXAM = {10: {mc: 16, tf: 2, sa: 4}, 11: {mc: 12, tf: 3, sa: 4}, 12: {mc: 18, tf: 4, sa: 6}};
+
+</script>
+<script>
+{
+const IMG = "data:image/jpeg;base64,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";
+const LSK = 'shck1.results', LSU = 'shck1.user', LSS = 'shck1.shuffle';
+const GC = {10: '#0d8a80', 11: '#2f8a2a', 12: '#2c55c4'};
+const MODES = {exam: 'Đề thử theo ma trận', mc: 'Phần I – Nhiều lựa chọn', tf: 'Phần II – Đúng/Sai', sa: 'Phần III – Trả lời ngắn', retry: 'Làm lại câu sai'};
+const TYPE = {mc: 'Phần I · Nhiều lựa chọn', tf: 'Phần II · Đúng/Sai', sa: 'Phần III · Trả lời ngắn'};
+const app = document.getElementById('app'), nav = document.getElementById('nav'), modalEl = document.getElementById('modal'), toastEl = document.getElementById('toast');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const fmtScore = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+const pad = n => String(n).padStart(2, '0');
+const fmtDur = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+const fmtDate = t => { const d = new Date(t); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const normName = s => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+const normLop = s => String(s || '').normalize('NFC').replace(/\s+/g, '').toUpperCase();
+const normNum = v => { const s = String(v ?? '').trim().replace(',', '.').replace(/\s+/g, ''); if (s === '') return ''; const x = parseFloat(s); return isNaN(x) ? s.toLowerCase() : String(x); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let S = {view: 'login', user: null, draft: {name: '', lop: '', grade: 0}, quiz: null, result: null, rf: 'all', essay: null, stab: 'class', sf: {g: 'all', lop: 'all', mode: 'all'}, shuffle: true, err: '', imp: '', qr: {lops: '', url: ''}};
+let DB = null, dbRows = [], dbStatus = 'off';
+
+/* ---------- icons & art ---------- */
+const ICON = {
+  cell: '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="17" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="22" r="7" fill="currentColor" opacity=".55"/><circle cx="28" cy="21" r="2.4" fill="currentColor"/><ellipse cx="14" cy="28" rx="4" ry="2.2" fill="currentColor" opacity=".7"/><circle cx="35" cy="32" r="1.8" fill="currentColor"/><circle cx="16" cy="17" r="1.6" fill="currentColor"/></svg>',
+  leaf: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 40C9 21 20 9 41 7c-1 21-13 33-32 33z" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 40C17 31 25 23 34 15M19 30l-1-8M25 24l7 1M14 35l-2-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  dna: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4c0 12 20 16 20 28 0 6-3 9-6 12M34 4c0 12-20 16-20 28 0 6 3 9 6 12" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M17 10h14M20 16h8M20 34h8M16 40h16" stroke="currentColor" stroke-width="2.2" opacity=".6" stroke-linecap="round"/></svg>',
+  mc: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="8" r="3" fill="currentColor"/><circle cx="7" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="24" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 8h14M14 16h12M14 24h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  tf: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16l5 5 9-11" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12l7 8M28 12l-7 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+  sa: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 13v6M14 13h3.5v3H14v3h4M22 13h3v6h-3M22 16h3" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  es: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 13h10M11 18h10M11 23h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  exam: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8v6l6 15a3 3 0 0 1-3 4H9a3 3 0 0 1-3-4l6-15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 19h15" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="23" r="1.6" fill="currentColor"/><circle cx="18" cy="21.5" r="1.2" fill="currentColor"/></svg>'
+};
+const GICON = {10: ICON.cell, 11: ICON.leaf, 12: ICON.dna};
+
+function helix(vert) {
+  const W = vert ? 270 : 640, H = vert ? 480 : 132, L = vert ? H : W, A = vert ? 66 : 42, c = vert ? W / 2 : H / 2, tw = vert ? 2.4 : 3.1;
+  const P = (t, ph) => c + A * Math.sin(t * tw * 2 * Math.PI + ph);
+  const xy = (p, o) => vert ? [o, p] : [p, o];
+  const path = ph => { let d = ''; for (let s = 0; s <= 140; s++) { const t = s / 140, p = 14 + t * (L - 28), [x, y] = xy(p, P(t, ph)); d += (s ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } return d; };
+  const pairs = [['#ff9b6b', '#ffd84a'], ['#6fd6c8', '#a8e27f']];
+  const N = vert ? 20 : 26; let r = '';
+  for (let k = 0; k < N; k++) {
+    const t = (k + .5) / N, p = 14 + t * (L - 28), o1 = P(t, 0), o2 = P(t, Math.PI), m = (o1 + o2) / 2, pr = pairs[k % 2];
+    const [a1, b1] = xy(p, o1), [a2, b2] = xy(p, m), [a3, b3] = xy(p, o2);
+    r += `<line x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}" stroke="${pr[0]}" stroke-width="6" stroke-linecap="round"/><line x1="${a2.toFixed(1)}" y1="${b2.toFixed(1)}" x2="${a3.toFixed(1)}" y2="${b3.toFixed(1)}" stroke="${pr[1]}" stroke-width="6" stroke-linecap="round"/>`;
+  }
+  const lab = vert ? `<g font-size="13" font-weight="700" fill="#d8f5e2" font-family="Be Vietnam Pro,sans-serif"><text x="4" y="38">A – T</text><text x="214" y="${H - 30}">G – C</text></g>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" class="${vert ? 'hx-v' : 'hx-h'}" role="img" aria-label="Chuỗi xoắn kép DNA">${r}<path d="${path(0)}" stroke="#d8f5e2" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${path(Math.PI)}" stroke="#7fd8a8" stroke-width="7" fill="none" stroke-linecap="round"/>${lab}</svg>`;
+}
+
+/* ---------- data helpers ---------- */
+function getItem(g, id) {
+  const [t, i] = id.split('-'), r = BANK[g][t][+i];
+  if (t === 'mc') return {t, i: +i, q: r[0], opts: r[1], ans: r[2], topic: r[3], ex: r[4]};
+  if (t === 'tf') return {t, i: +i, q: r[0], topic: r[1], st: r[2]};
+  return {t, i: +i, q: r[0], ans: r[1], topic: r[2], ex: r[3], img: !!r[4]};
+}
+function gradeOne(it, a) {
+  if (it.t === 'mc') { const ok = a === it.ans; return {earn: ok ? .25 : 0, max: .25, u: 1, uo: ok ? 1 : 0, blank: a == null ? 1 : 0, full: ok}; }
+  if (it.t === 'sa') { const v = normNum(a), ok = v !== '' && v === normNum(it.ans); return {earn: ok ? .25 : 0, max: .25, u: 1, uo: ok ? 1 : 0, blank: v === '' ? 1 : 0, full: ok}; }
+  const arr = a || []; let n = 0, b = 0;
+  it.st.forEach((s, k) => { if (arr[k] == null) b++; else if (arr[k] === s[1]) n++; });
+  return {earn: [0, .1, .25, .5, 1][n], max: 1, u: 4, uo: n, blank: b, full: n === 4};
+}
+function ansState(it, a) {
+  if (it.t === 'mc') return a != null ? 'done' : '';
+  if (it.t === 'sa') return normNum(a) !== '' ? 'done' : '';
+  const n = (a || []).filter(x => x != null).length;
+  return n === 4 ? 'done' : n ? 'part' : '';
+}
+const topicName = (g, k) => BANK[g].topics[k] || '';
+function counts(g) { const B = BANK[g]; return {mc: B.mc.length, tf: B.tf.length, sa: B.sa.length, es: B.es.length}; }
+
+/* ---------- views ---------- */
+function loginV() {
+  const d = S.draft, tot = [10, 11, 12].map(counts).reduce((a, c) => ({mc: a.mc + c.mc, tf: a.tf + c.tf, sa: a.sa + c.sa, es: a.es + c.es}), {mc: 0, tf: 0, sa: 0, es: 0});
+  return `<section class="band"><div class="wrap hero">
+    <div>
+      <h1>Ôn tập Sinh học cuối học kì I</h1>
+      <p class="lead">Câu hỏi lấy từ đề cương ôn tập của trường cho khối 10, 11, 12. Làm bài, nộp bài và xem đáp án kèm giải thích chi tiết cho từng câu.</p>
+      <form class="card login" id="loginf" novalidate>
+        <h2>Đăng nhập để bắt đầu</h2>
+        <label class="f" for="f-name">Họ và tên</label>
+        <input class="in" id="f-name" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" value="${esc(d.name)}">
+        <label class="f" for="f-lop">Lớp</label>
+        <input class="in" id="f-lop" autocomplete="off" placeholder="Ví dụ: 11A2" value="${esc(d.lop)}">
+        <div class="f" style="font-weight:600;font-size:14.5px;margin:14px 0 6px">Khối lớp</div>
+        <div class="grades" role="radiogroup" aria-label="Chọn khối">
+          ${[10, 11, 12].map(g => `<button type="button" role="radio" aria-checked="${d.grade === g}" class="gbtn ${d.grade === g ? 'on' : ''}" style="--gc:${GC[g]}" data-act="grade" data-v="${g}">${GICON[g]}<b>Khối ${g}</b><span>${BANK[g].sub}</span></button>`).join('')}
+        </div>
+        <p class="err" id="lerr">${esc(S.err)}</p>
+        <button class="btn g big" type="submit">Vào ôn tập</button>
+      </form>
+    </div>
+    <div class="art">${helix(true)}${helix(false)}</div>
+  </div></section>
+  <div class="wrap facts">
+    <div><b>${tot.mc}</b>câu nhiều lựa chọn</div>
+    <div><b>${tot.tf}</b>câu đúng – sai (${tot.tf * 4} ý)</div>
+    <div><b>${tot.sa}</b>câu trả lời ngắn</div>
+    <div><b>${tot.es}</b>câu tự luận có gợi ý</div>
+  </div>${canInstall() ? `<div class="wrap" style="padding-bottom:26px"><div class="card instc"><div><b>Cài app lên điện thoại</b><span>Mở nhanh từ màn hình chính, ôn tập được cả khi không có mạng.</span></div><button class="btn acc" data-act="install">Cài app</button></div></div>` : ''}`;
+}
+
+function homeV() {
+  const u = S.user, g = u.grade, c = counts(g), E = EXAM[g];
+  const mine = myRows().slice(-5).reverse();
+  const tc = {};
+  ['mc', 'tf', 'sa', 'es'].forEach(t => BANK[g][t].forEach(r => { const k = t === 'mc' ? r[3] : t === 'tf' ? r[1] : t === 'sa' ? r[2] : r[1]; tc[k] = (tc[k] || 0) + 1; }));
+  const card = (m, title, desc, n) => `<button class="mode" data-act="start" data-v="${m}"><span class="ic">${ICON[m]}</span><b>${title}</b><span>${desc}</span><em>${n} →</em></button>`;
+  return `<section class="band"><div class="wrap hello">
+      <div class="gart" style="background:${GC[g]}">${GICON[g]}</div>
+      <div><h1>Chào ${esc(u.name)}!</h1><span class="pill">Lớp ${esc(u.lop)} · ${BANK[g].name} – ${BANK[g].sub}</span></div>
+    </div></section>
+  <section class="wrap sec">
+    <h2>Chọn phần ôn tập</h2>
+    <p class="mut">Làm xong bấm <b>Nộp bài</b> để xem điểm và lời giải chi tiết từng câu.</p>
+    <div class="modes">
+      <button class="mode feat" data-act="start" data-v="exam"><span class="ic">${ICON.exam}</span><span style="display:block"><b>Đề thử theo ma trận</b><br><span>${E.mc} câu nhiều lựa chọn · ${E.tf} câu đúng – sai · ${E.sa} câu trả lời ngắn, chọn ngẫu nhiên từ đề cương theo cấu trúc đề kiểm tra</span></span><em>Làm đề thử</em></button>
+      ${card('mc', 'Phần I · Nhiều lựa chọn', 'Mỗi câu có 4 phương án A, B, C, D – chọn 1 đáp án đúng.', c.mc + ' câu')}
+      ${card('tf', 'Phần II · Đúng – Sai', 'Mỗi câu có 4 ý a, b, c, d – chọn Đúng hoặc Sai cho từng ý.', c.tf + ' câu · ' + c.tf * 4 + ' ý')}
+      ${card('sa', 'Phần III · Trả lời ngắn', 'Điền một con số là đáp án của câu hỏi.', c.sa + ' câu')}
+      ${c.es ? card('es', 'Phần IV · Tự luận', 'Tự viết câu trả lời rồi so với gợi ý đáp án của đề cương.', c.es + ' câu') : ''}
+    </div>
+    <label class="opt-row"><input type="checkbox" id="shuf" ${S.shuffle ? 'checked' : ''}> Trộn thứ tự câu hỏi khi làm từng phần</label>
+  </section>
+  <section class="wrap sec">
+    <h2>Nội dung ôn tập ${esc(BANK[g].name.toLowerCase())}</h2>
+    <p class="mut">Theo ma trận, đặc tả đề kiểm tra cuối học kì I – số bên phải là số câu hỏi trong đề cương.</p>
+    <div class="topics">${Object.entries(BANK[g].topics).filter(([k]) => tc[k]).map(([k, n]) => `<div class="topic"><span>${n}</span><i>${tc[k]} câu</i></div>`).join('')}</div>
+  </section>
+  <section class="wrap sec">
+    <h2>Kết quả gần đây của em</h2>
+    ${mine.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Phần</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th><th>Lúc</th></tr></thead><tbody>${mine.map(r => `<tr><td>${esc(r.label)}</td><td class="sc ${r.score >= 8 ? 'hi' : r.score < 5 ? 'lo' : ''}">${fmtScore(r.score)}</td><td>${r.ok}/${r.total} ý</td><td>${fmtDur(r.dur)}</td><td>${fmtDate(r.at)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Em chưa làm bài nào. Hãy bắt đầu với Đề thử theo ma trận nhé!</p>'}
+  </section>`;
+}
+
+function quizV() {
+  const q = S.quiz, n = q.ids.length, id = q.ids[q.i], it = getItem(q.g, id), a = q.ans[id];
+  const done = q.ids.filter(x => ansState(getItem(q.g, x), q.ans[x]) === 'done').length;
+  let body = '';
+  if (it.t === 'mc') body = `<div class="opts">${it.opts.map((o, k) => `<button class="opt ${a === k ? 'sel' : ''}" data-act="opt" data-v="${k}" aria-pressed="${a === k}"><b>${'ABCD'[k]}</b><span>${o}</span></button>`).join('')}</div>`;
+  else if (it.t === 'tf') { const arr = a || []; body = `<div class="tfs">${it.st.map((s, k) => `<div class="tfr"><p><b>${'abcd'[k]})</b> ${s[0]}</p><div class="seg" role="group" aria-label="Ý ${'abcd'[k]}"><button class="${arr[k] === true ? 'on' : ''}" data-act="tfv" data-v="${k}:1" aria-pressed="${arr[k] === true}">Đúng</button><button class="${arr[k] === false ? 'on' : ''}" data-act="tfv" data-v="${k}:0" aria-pressed="${arr[k] === false}">Sai</button></div></div>`).join('')}</div>`; }
+  else body = `<label class="sal" for="sa-in">Đáp án của em</label><input id="sa-in" class="in sain" inputmode="decimal" autocomplete="off" value="${esc(a ?? '')}" placeholder="Nhập một số">`;
+  const fig = it.img ? `<figure class="fig"><img src="${IMG}" alt="Hình 3 hình thức vận chuyển qua màng: số 1 qua protein vận chuyển có tiêu tốn năng lượng, số 2 qua kênh protein, số 3 trực tiếp qua lớp phospholipid kép"><figcaption>Hình: 3 hình thức vận chuyển các chất qua màng tế bào</figcaption></figure>` : '';
+  return `<section class="qbar"><div class="wrap qbar-in">
+      <div><div class="qt">${esc(BANK[q.g].name)} · ${esc(q.label)}</div><div class="qs">Đã làm <span id="donec">${done}</span>/${n} câu · Thời gian <span id="timer">${fmtDur(Math.floor((Date.now() - q.t0) / 1000))}</span></div></div>
+      <button class="btn acc" data-act="submit">Nộp bài</button>
+    </div><div class="prog"><i id="progi" style="width:${done / n * 100}%"></i></div></section>
+  <div class="wrap qgrid">
+    <article class="card">
+      <div class="qhead"><span class="chip g">${TYPE[it.t]}</span><span class="chip">${esc(topicName(q.g, it.topic))}</span></div>
+      <h2 class="qn">Câu ${q.i + 1}<small> / ${n}</small></h2>
+      <p class="qq">${it.q}</p>
+      ${fig}${body}
+      <div class="src">Đề cương: ${TYPE[it.t]} – câu ${it.i + 1}</div>
+      <div class="qnav">
+        <button class="btn ghost" data-act="prev" ${q.i === 0 ? 'disabled' : ''}>← Câu trước</button>
+        ${q.i === n - 1 ? '<button class="btn acc" data-act="submit">Nộp bài</button>' : '<button class="btn g" data-act="next">Câu sau →</button>'}
+      </div>
+    </article>
+    <aside class="card">
+      <h3 style="font-size:17px;margin-bottom:12px">Danh sách câu</h3>
+      <div class="dots">${q.ids.map((x, k) => `<button class="dot ${ansState(getItem(q.g, x), q.ans[x])} ${k === q.i ? 'cur' : ''}" data-act="go" data-v="${k}" aria-label="Câu ${k + 1}">${k + 1}</button>`).join('')}</div>
+      <p class="legend">Ô tô màu: đã làm · Ô nhạt: làm chưa đủ ý · Viền cam: câu đang xem</p>
+      <p class="note"><b>Cách tính điểm:</b> nhiều lựa chọn 0,25 đ/câu; đúng – sai: đúng 1 ý 0,1 đ, 2 ý 0,25 đ, 3 ý 0,5 đ, 4 ý 1 đ; trả lời ngắn 0,25 đ/câu. Điểm được quy về thang 10.</p>
+    </aside>
+  </div>`;
+}
+
+function ringSvg(score) {
+  const r = 60, C = 2 * Math.PI * r, p = Math.max(0, Math.min(1, score / 10));
+  const col = score >= 8 ? '#5fd893' : score >= 5 ? '#ffd166' : '#ff8a8a';
+  return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="Điểm ${fmtScore(score)} trên 10"><circle cx="75" cy="75" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="Be Vietnam Pro,sans-serif">${fmtScore(score)}</text><text x="75" y="104" text-anchor="middle" font-size="13" fill="#bfe3cc" font-family="Be Vietnam Pro,sans-serif">điểm / 10</text></svg>`;
+}
+
+function reviewCard(g, id, a, k) {
+  const it = getItem(g, id), r = gradeOne(it, a);
+  const cls = r.full ? 'ok' : (it.t === 'tf' && r.uo > 0) ? 'part' : 'bad';
+  const lab = r.full ? 'Đúng' : r.blank === r.u ? 'Chưa làm' : it.t === 'tf' ? `Đúng ${r.uo}/4 ý` : 'Sai';
+  let body = '';
+  if (it.t === 'mc') {
+    body = `<ul class="ro">${it.opts.map((o, j) => `<li class="${j === it.ans ? 'c' : j === a ? 'w' : ''}"><b>${'ABCD'[j]}.</b><span>${o}</span>${j === it.ans ? '<small>Đáp án đúng</small>' : j === a ? '<small>Em chọn</small>' : ''}</li>`).join('')}</ul>
+      <div class="ex"><b class="k">Đáp án ${'ABCD'[it.ans]}.</b> ${it.ex}</div>`;
+  } else if (it.t === 'tf') {
+    const arr = a || [];
+    body = `<div class="tfl">${it.st.map((s, j) => { const me = arr[j], okk = me === s[1]; return `<div><p><b>${'abcd'[j]})</b> ${s[0]}</p><div class="m">Em chọn: ${me == null ? '—' : me ? 'Đúng' : 'Sai'} · Đáp án: ${s[1] ? 'Đúng' : 'Sai'} <span class="${okk ? 'y' : 'n'}">${okk ? '✓' : '✗'}</span></div><div class="e">${s[2]}</div></div>`; }).join('')}</div>`;
+  } else {
+    body = `${it.img ? `<figure class="fig"><img src="${IMG}" alt="Hình 3 hình thức vận chuyển các chất qua màng tế bào"></figure>` : ''}<ul class="ro"><li class="${r.full ? 'c' : 'w'}"><b>Em trả lời:</b><span>${normNum(a) === '' ? '(bỏ trống)' : esc(a)}</span></li><li class="c"><b>Đáp án:</b><span>${it.ans}</span></li></ul><div class="ex"><b class="k">Giải thích.</b> ${it.ex}</div>`;
+  }
+  return `<article class="card rc ${cls}"><div class="rh"><h3>Câu ${k + 1}</h3><span class="st ${cls}">${lab}</span><span class="chip">${esc(topicName(g, it.topic))}</span></div>
+    <p style="margin:0;font-weight:500">${it.q}</p>${body}<div class="src">Đề cương: ${TYPE[it.t]} – câu ${it.i + 1}</div></article>`;
+}
+
+function resultV() {
+  const r = S.result, g = r.grade;
+  const wrong = r.ids.filter(id => !gradeOne(getItem(g, id), r.ans[id]).full).length;
+  const msg = r.score >= 8 ? 'Rất tốt! Em đã nắm chắc kiến thức.' : r.score >= 6.5 ? 'Khá tốt – xem lại các câu sai để chắc hơn nhé.' : r.score >= 5 ? 'Đạt yêu cầu – cần củng cố thêm một số nội dung.' : 'Cần ôn tập lại kĩ hơn – đọc phần giải thích bên dưới.';
+  const tops = Object.entries(r.top).map(([k, v]) => ({k, p: v.u ? v.o / v.u : 0, o: v.o, u: v.u})).sort((a, b) => a.p - b.p);
+  const list = r.ids.map((id, k) => ({id, k, f: gradeOne(getItem(g, id), r.ans[id]).full})).filter(x => S.rf === 'all' || (S.rf === 'wrong' ? !x.f : x.f));
+  return `<section class="band"><div class="wrap res">
+      ${ringSvg(r.score)}
+      <div><span class="pill">${esc(BANK[g].name)} · ${esc(r.label)}</span>
+        <h1 style="margin-top:10px">${esc(msg)}</h1>
+        <p class="mut" style="margin:8px 0 0">${esc(r.name)} · Lớp ${esc(r.lop)} · ${fmtDate(r.at)}</p>
+        <div class="tiles">
+          <div class="tile"><b>${r.ok}/${r.total}</b><span>ý trả lời đúng</span></div>
+          <div class="tile"><b>${r.total - r.ok - r.blank}</b><span>ý trả lời sai</span></div>
+          <div class="tile"><b>${r.blank}</b><span>ý bỏ trống</span></div>
+          <div class="tile"><b>${fmtDur(r.dur)}</b><span>thời gian làm bài</span></div>
+        </div></div>
+    </div></section>
+  <div class="wrap">
+    <div class="acts">
+      <button class="btn g" data-act="again">Làm lại</button>
+      ${wrong ? `<button class="btn acc" data-act="retryWrong">Làm lại ${wrong} câu chưa đúng</button>` : ''}
+      <button class="btn ghost" data-act="copyRes">Sao chép phiếu kết quả</button>
+      <button class="btn ghost" data-act="home">Về trang chủ</button>
+    </div>
+    <p class="send"><b>Gửi kết quả cho thầy cô:</b> bấm “Sao chép phiếu kết quả” rồi dán vào tin nhắn Zalo gửi thầy cô hoặc nhóm lớp. Kết quả cũng đã được lưu vào mục Thống kê trên máy này${dbStatus === 'ok' ? ' và lưu trực tuyến' : ''}.</p>
+    <div class="two" style="margin-top:10px">
+      <section class="sec" style="padding-top:8px"><h2>Mức độ nắm kiến thức theo bài</h2><p class="mut">Tỉ lệ ý trả lời đúng theo từng nội dung – nội dung thấp nhất ở trên cùng.</p>
+        <div class="bars">${tops.map(t => `<div class="bar"><span>${esc(topicName(g, t.k))}</span><span class="v">${t.o}/${t.u}</span><div class="tr"><i style="width:${(t.p * 100).toFixed(0)}%;background:${t.p >= .8 ? 'var(--ok)' : t.p >= .5 ? 'var(--warn)' : 'var(--bad)'}"></i></div></div>`).join('')}</div>
+      </section>
+      <section class="sec" style="padding-top:8px"><h2>Cách tính điểm</h2>
+        <p class="mut" style="margin-bottom:8px">Điểm đạt được ${fmtScore(r.earn)} / ${fmtScore(r.max)} điểm, quy về thang 10 là <b>${fmtScore(r.score)}</b>.</p>
+        <p class="note">Nhiều lựa chọn: 0,25 đ/câu. Đúng – sai: đúng 1 ý 0,1 đ; 2 ý 0,25 đ; 3 ý 0,5 đ; 4 ý 1 đ. Trả lời ngắn: 0,25 đ/câu.</p>
+      </section>
+    </div>
+    <section class="sec" id="review"><h2>Đáp án và giải thích chi tiết</h2>
+      <div class="tabs" role="tablist">
+        <button class="${S.rf === 'all' ? 'on' : ''}" data-act="rf" data-v="all">Tất cả (${r.ids.length})</button>
+        <button class="${S.rf === 'wrong' ? 'on' : ''}" data-act="rf" data-v="wrong">Chưa đúng (${wrong})</button>
+        <button class="${S.rf === 'right' ? 'on' : ''}" data-act="rf" data-v="right">Đúng (${r.ids.length - wrong})</button>
+      </div>
+      <div class="rv">${list.length ? list.map(x => reviewCard(g, x.id, r.ans[x.id], x.k)).join('') : '<p class="empty">Không có câu nào ở mục này.</p>'}</div>
+    </section>
+  </div>`;
+}
+
+function essayV() {
+  const e = S.essay, g = e.g, B = BANK[g];
+  return `<section class="band"><div class="wrap hello"><div class="gart" style="background:${GC[g]}">${ICON.es}</div><div><h1>Phần IV · Tự luận</h1><span class="pill">${esc(B.name)} · ${B.es.length} câu · không tính điểm</span></div></div></section>
+  <div class="wrap sec">
+    <p class="mut">Đọc câu hỏi, tự viết câu trả lời (hoặc làm ra giấy), sau đó bấm <b>Xem đáp án gợi ý</b> để so sánh với đáp án trong đề cương và tự đánh giá.</p>
+    <div class="rv">${B.es.map((q, k) => `<article class="card"><div class="rh"><h3>Câu ${k + 1}</h3><span class="chip">${esc(topicName(g, q[1]))}</span>${e.self[k] != null ? `<span class="st ${e.self[k] ? 'ok' : 'part'}">${e.self[k] ? 'Đã nắm' : 'Cần ôn thêm'}</span>` : ''}</div>
+      <p style="margin:0 0 10px;font-weight:500;font-size:17px">${q[0]}</p>
+      <label class="f" for="es-${k}" style="margin-top:0">Bài làm của em</label>
+      <textarea class="in es-t" id="es-${k}" data-k="${k}" placeholder="Viết câu trả lời của em ở đây…">${esc(e.txt[k] || '')}</textarea>
+      ${e.show[k] ? `<div class="es-a"><b>Đáp án gợi ý (theo đề cương):</b>${q[2].map(l => `<p>${l}</p>`).join('')}</div>
+        <div class="acts" style="padding-bottom:0"><span style="align-self:center;font-weight:600">Em tự đánh giá:</span><button class="btn ${e.self[k] === true ? 'g' : 'ghost'}" data-act="selfEs" data-v="${k}:1">Đã đủ ý</button><button class="btn ${e.self[k] === false ? 'acc' : 'ghost'}" data-act="selfEs" data-v="${k}:0">Còn thiếu ý</button></div>`
+      : `<div class="acts" style="padding-bottom:0"><button class="btn g" data-act="showEs" data-v="${k}">Xem đáp án gợi ý</button></div>`}
+    </article>`).join('')}</div>
+    <div class="acts"><button class="btn ghost" data-act="home">Về trang chủ</button></div>
+  </div>`;
+}
+
+/* ---------- stats ---------- */
+function clean(r) {
+  if (!r || typeof r !== 'object') return null;
+  const grade = +r.grade, score = +r.score;
+  if (![10, 11, 12].includes(grade) || !(score >= 0 && score <= 10)) return null;
+  const name = normName(r.name).slice(0, 80), lop = normLop(r.lop).slice(0, 16);
+  if (!name || !lop) return null;
+  const mode = MODES[r.mode] ? r.mode : 'exam';
+  return {id: String(r.id || '').slice(0, 60) || `${name}|${lop}|${r.at}`, name, lop, grade, mode, label: MODES[mode], score, ok: Math.max(0, +r.ok | 0), total: Math.max(0, +r.total | 0), dur: Math.max(0, +r.dur | 0), at: +r.at || 0};
+}
+function allRows() {
+  const m = new Map();
+  [...ls.get(LSK, []), ...dbRows].forEach(r => { const x = clean(r); if (x) m.set(x.id, x); });
+  return [...m.values()].sort((a, b) => a.at - b.at);
+}
+function myRows() { const u = S.user; if (!u) return []; const k = normName(u.name).toLowerCase(); return allRows().filter(r => r.name.toLowerCase() === k && r.lop === u.lop); }
+const lineOf = r => `[Ôn tập Sinh CK1] ${r.name} | Lớp ${r.lop} | Khối ${r.grade} | ${MODES[r.mode]} | Điểm ${fmtScore(r.score)}/10 | Đúng ${r.ok}/${r.total} ý | ${fmtDur(r.dur)} | ${fmtDate(r.at)} | #${r.id}`;
+function parseLines(txt) {
+  const re = /\[Ôn tập Sinh CK1\]\s*(.+?)\s*\|\s*Lớp\s*(\S+)\s*\|\s*Khối\s*(10|11|12)\s*\|\s*(.+?)\s*\|\s*Điểm\s*([\d.,]+)\/10\s*\|\s*Đúng\s*(\d+)\/(\d+)\s*ý\s*\|\s*(\d+):(\d+)\s*\|\s*(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+)\s*\|\s*#(\S+)/g;
+  const out = []; let m;
+  const byLabel = Object.fromEntries(Object.entries(MODES).map(([k, v]) => [v, k]));
+  while ((m = re.exec(txt.normalize('NFC')))) {
+    out.push({id: m[15], name: m[1], lop: m[2], grade: +m[3], mode: byLabel[m[4]] || 'exam', score: parseFloat(m[5].replace(',', '.')), ok: +m[6], total: +m[7], dur: +m[8] * 60 + +m[9], at: new Date(+m[12], +m[11] - 1, +m[10], +m[13], +m[14]).getTime()});
+  }
+  return out;
+}
+function statsV() {
+  const rows = allRows(), f = S.sf;
+  const tabMe = S.user && S.stab === 'me';
+  const lops = [...new Set(rows.filter(r => f.g === 'all' || r.grade === +f.g).map(r => r.lop))].sort();
+  let R = tabMe ? myRows() : rows.filter(r => (f.g === 'all' || r.grade === +f.g) && (f.lop === 'all' || r.lop === f.lop) && (f.mode === 'all' || r.mode === f.mode));
+  const st = new Map();
+  R.forEach(r => { const k = r.name.toLowerCase() + '|' + r.lop; const s = st.get(k) || {name: r.name, lop: r.lop, grade: r.grade, n: 0, best: 0, sum: 0, last: null}; s.n++; s.sum += r.score; s.best = Math.max(s.best, r.score); s.last = r; st.set(k, s); });
+  const studs = [...st.values()].sort((a, b) => a.lop.localeCompare(b.lop) || a.name.split(' ').pop().localeCompare(b.name.split(' ').pop(), 'vi'));
+  const avg = R.length ? R.reduce((a, r) => a + r.score, 0) / R.length : 0, pass = R.length ? R.filter(r => r.score >= 5).length / R.length : 0;
+  const cls = new Map(); R.forEach(r => { const c = cls.get(r.lop) || {s: 0, n: 0}; c.s += r.score; c.n++; cls.set(r.lop, c); });
+  const src = dbStatus === 'ok' ? 'Đang hiển thị kết quả lưu trực tuyến của những người làm bài qua liên kết này, cộng với kết quả trên máy này.' : dbStatus === 'loading' || dbStatus === 'slow' ? 'Đang tải kết quả trực tuyến… Trong lúc chờ, bảng hiển thị kết quả lưu trên máy này.' : 'Kết quả được lưu trên máy (trình duyệt) này. Để tổng hợp cả lớp: học sinh bấm “Sao chép phiếu kết quả” sau khi nộp bài và gửi cho thầy cô; thầy cô dán các phiếu vào ô “Nhập phiếu kết quả” bên dưới.';
+  const sel = (key, opts, val, lab) => `<div><label for="sf-${key}">${lab}</label><select class="in sf" id="sf-${key}" data-k="${key}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
+  return `<section class="band"><div class="wrap hello"><div class="gart" style="background:var(--acc);color:var(--accink)">${ICON.mc}</div><div><h1>Thống kê kết quả ôn tập</h1><span class="pill">${R.length} lượt làm bài · ${studs.length} học sinh</span></div></div></section>
+  <div class="wrap sec">
+    <p class="note" style="margin:0 0 16px">${esc(src)}</p>
+    ${S.user ? `<div class="tabs"><button class="${!tabMe ? 'on' : ''}" data-act="stab" data-v="class">Theo lớp</button><button class="${tabMe ? 'on' : ''}" data-act="stab" data-v="me">Của em (${esc(S.user.name)})</button></div>` : ''}
+    ${tabMe ? '' : `<div class="filters">
+      ${sel('g', [['all', 'Tất cả các khối'], ['10', 'Khối 10'], ['11', 'Khối 11'], ['12', 'Khối 12']], f.g, 'Khối')}
+      ${sel('lop', [['all', 'Tất cả các lớp'], ...lops.map(l => [l, 'Lớp ' + l])], f.lop, 'Lớp')}
+      ${sel('mode', [['all', 'Tất cả các phần'], ...Object.entries(MODES)], f.mode, 'Phần đã làm')}
+    </div>`}
+    <div class="kp">
+      <div><b>${studs.length}</b><span>học sinh</span></div>
+      <div><b>${R.length}</b><span>lượt làm bài</span></div>
+      <div><b>${R.length ? fmtScore(avg) : '–'}</b><span>điểm trung bình</span></div>
+      <div><b>${R.length ? Math.round(pass * 100) + '%' : '–'}</b><span>lượt đạt từ 5 điểm</span></div>
+    </div>
+    ${!tabMe && cls.size > 1 ? `<h2 style="font-size:20px;margin:6px 0 12px">Điểm trung bình theo lớp</h2><div class="bars" style="margin-bottom:22px">${[...cls.entries()].sort().map(([l, c]) => `<div class="bar"><span>Lớp ${esc(l)} · ${c.n} lượt</span><span class="v">${fmtScore(c.s / c.n)}</span><div class="tr"><i style="width:${c.s / c.n * 10}%;background:var(--g)"></i></div></div>`).join('')}</div>` : ''}
+    ${tabMe ? (R.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Phần</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody>${R.slice().reverse().map(r => `<tr><td>${fmtDate(r.at)}</td><td>${esc(r.label)}</td><td class="sc ${r.score >= 8 ? 'hi' : r.score < 5 ? 'lo' : ''}">${fmtScore(r.score)}</td><td>${r.ok}/${r.total} ý</td><td>${fmtDur(r.dur)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Chưa có kết quả nào của em.</p>')
+    : (studs.length ? `<div class="scroll"><table class="stack"><thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Số lượt</th><th>Điểm cao nhất</th><th>Điểm TB</th><th>Lần gần nhất</th></tr></thead><tbody>${studs.map((s, i) => `<tr><td>${i + 1}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.lop)}</td><td class="n">${s.n}</td><td class="n sc ${s.best >= 8 ? 'hi' : s.best < 5 ? 'lo' : ''}">${fmtScore(s.best)}</td><td class="n">${fmtScore(s.sum / s.n)}</td><td>${fmtScore(s.last.score)} đ · ${esc(s.last.label)} · ${fmtDate(s.last.at)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Chưa có kết quả nào phù hợp bộ lọc.</p>')}
+    <div class="acts"><button class="btn g" data-act="copyTsv" ${R.length ? '' : 'disabled'}>Sao chép bảng để dán vào Excel</button></div>
+  </div>
+  <div class="wrap sec" style="padding-top:0">
+    <div class="card">
+      <h2 style="font-size:20px">Nhập phiếu kết quả từ học sinh</h2>
+      <p class="mut" style="margin:6px 0 10px">Dán một hoặc nhiều phiếu kết quả (dòng bắt đầu bằng “[Ôn tập Sinh CK1]”) mà học sinh gửi qua Zalo. Phiếu trùng sẽ tự bỏ qua.</p>
+      <label class="f" for="imp" style="margin-top:0">Các phiếu kết quả</label>
+      <textarea class="in" id="imp" placeholder="[Ôn tập Sinh CK1] Nguyễn Văn An | Lớp 10A1 | Khối 10 | …">${esc(S.imp)}</textarea>
+      <div class="acts" style="padding-bottom:0"><button class="btn g" data-act="import">Thêm vào thống kê</button><button class="btn ghost" data-act="clearLocal">Xoá dữ liệu trên máy này</button></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- QR codes ---------- */
+const PWA = /^https?:$/.test(location.protocol) && !window.claude && !!document.querySelector('link[rel=manifest]');
+const APP_URL = PWA ? location.origin + location.pathname : 'https://claude.ai/artifact/RJDa8W7XtWnhtSMXuwKaQ7';
+let installEv = null;
+const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const canInstall = () => PWA && !standalone();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
+addEventListener('appinstalled', () => { installEv = null; toast('Đã cài app lên máy.'); render(); });
+if (PWA && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+function installHelp() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  modal('Cài app lên điện thoại', `<p style="margin:0 0 10px">Sau khi cài, app có biểu tượng trên màn hình chính và dùng được cả khi không có mạng.</p>
+    <p style="margin:0 0 6px"><b>${ios ? 'Trên iPhone, iPad (Safari):' : 'Trên điện thoại Android (Chrome):'}</b></p>
+    ${ios ? '<p style="margin:0">1. Mở trang này bằng <b>Safari</b>.<br>2. Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên).<br>3. Chọn <b>Thêm vào MH chính</b> rồi bấm <b>Thêm</b>.</p>' : '<p style="margin:0">1. Mở trang này bằng <b>Chrome</b>.<br>2. Bấm nút <b>⋮</b> ở góc trên bên phải.<br>3. Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>, rồi bấm <b>Cài đặt</b>.</p>'}`, '<button class="btn g" data-act="close">Đã hiểu</button>');
+}
+function doInstall() {
+  if (installEv) { const e = installEv; e.prompt(); e.userChoice.then(c => { installEv = null; if (c && c.outcome === 'accepted') toast('Đang cài app…'); render(); }).catch(() => {}); }
+  else installHelp();
+}
+const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+let qrLib = null;
+function loadQr() {
+  if (!qrLib) qrLib = new Promise((ok, bad) => {
+    if (window.qrcode) return ok(window.qrcode);
+    const s = document.createElement('script'); s.src = QR_LIB; s.async = true;
+    s.onload = () => window.qrcode ? ok(window.qrcode) : bad(); s.onerror = () => { qrLib = null; bad(); };
+    document.head.appendChild(s);
+  });
+  return qrLib;
+}
+const lopSlug = l => normLop(l).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/Đ/g, 'D').replace(/[^A-Z0-9]/g, '');
+function qrLink(lop) { const base = (S.qr.url || APP_URL).trim().split('#')[0]; const s = lopSlug(lop); return s ? `${base}#lop-${s.toLowerCase()}` : base; }
+function qrList() { return [...new Set(String(S.qr.lops || '').split(/[,;\n]+/).map(lopSlug).filter(Boolean))].slice(0, 60); }
+function qrV() {
+  const L = qrList(), one = L.length <= 1;
+  const card = l => `<div class="qrc ${one ? 'one' : ''}" id="qrc-${esc(l || 'all')}"><div class="code" data-qr="${esc(qrLink(l))}" role="img" aria-label="Mã QR vào ôn tập${l ? ' lớp ' + esc(l) : ''}"></div><b>${l ? 'Lớp ' + esc(l) : 'Ôn tập Sinh học'}</b><span>Quét mã để vào ôn tập cuối học kì I</span></div>`;
+  return `<section class="band"><div class="wrap hello"><div class="gart" style="background:var(--acc);color:var(--accink)">${ICON.sa}</div><div><h1>Mã QR vào ôn tập</h1><span class="pill">Học sinh quét mã bằng điện thoại để mở app${L.length ? ' – lớp được điền sẵn' : ''}</span></div></div></section>
+  <div class="wrap sec qrw">
+    <div class="card">
+      <label class="f" for="q-lops" style="margin-top:0">Lớp (để trống = mã chung cho mọi lớp)</label>
+      <input class="in" id="q-lops" autocomplete="off" placeholder="Ví dụ: 10A1 hoặc 10A1, 10A2, 11B3" value="${esc(S.qr.lops)}">
+      <p class="mut" style="font-size:14px;margin:6px 0 0">Nhập nhiều lớp, cách nhau bằng dấu phẩy, để có mỗi lớp một mã. Khi quét, ô Lớp và Khối được điền sẵn; học sinh chỉ cần nhập họ tên.</p>
+      <label class="f" for="q-url">Địa chỉ app</label>
+      <input class="in" id="q-url" autocomplete="off" inputmode="url" value="${esc(S.qr.url)}">
+      <p class="mut" style="font-size:14px;margin:6px 0 0">Mặc định là liên kết của app này. Nhớ bật chia sẻ liên kết cho app thì học sinh mới mở được.</p>
+      <div class="acts" style="padding-bottom:0">
+        <button class="btn g" data-act="qrMake">Tạo mã QR</button>
+        <button class="btn ghost" data-act="qrCopy">Sao chép liên kết</button>
+        ${one ? '<button class="btn ghost" data-act="qrFull">Trình chiếu toàn màn hình</button>' : ''}
+      </div>
+      <p class="note">Để in hoặc gửi ảnh: chụp màn hình phần mã QR (trên điện thoại hoặc máy tính) rồi gửi vào nhóm Zalo lớp, hoặc trình chiếu lên máy chiếu cho cả lớp quét.</p>
+    </div>
+    <div>
+      <div class="qrs" id="qrs">${(L.length ? L : ['']).map(card).join('')}</div>
+      ${one ? `<p class="urlbox">${esc(qrLink(L[0] || ''))}</p>` : ''}
+    </div>
+  </div>`;
+}
+function drawQr() {
+  const els = [...document.querySelectorAll('[data-qr]')]; if (!els.length) return;
+  loadQr().then(Q => {
+    els.forEach(el => { const q = Q(0, 'M'); q.addData(el.dataset.qr); q.make(); el.innerHTML = q.createSvgTag({cellSize: 8, margin: 4, scalable: true}); });
+  }).catch(() => { els.forEach(el => { el.innerHTML = '<p class="empty" style="margin:0">Không tải được bộ tạo mã QR. Hãy kiểm tra kết nối mạng rồi mở lại trang này.</p>'; }); });
+}
+function readHash() {
+  const m = decodeURIComponent(location.hash || '').match(/^#lop-([a-z0-9]{2,12})$/i);
+  if (!m) return false;
+  const lop = m[1].toUpperCase(), g = +(lop.match(/^(10|11|12)/) || [])[1];
+  S.draft.lop = lop; if (g) S.draft.grade = g;
+  if (S.user && S.user.lop !== lop) { S.user = null; S.quiz = null; S.result = null; S.essay = null; S.draft.name = ''; }
+  return true;
+}
+
+/* ---------- render ---------- */
+function renderTop() {
+  nav.innerHTML = (S.user ? `<span class="who"><b>${esc(S.user.name)}</b> · ${esc(S.user.lop)}</span><button class="tb" data-act="home">Trang chủ</button>` : '') +
+    `<button class="tb" data-act="stats">Thống kê</button><button class="tb" data-act="qr">Mã QR</button>${canInstall() ? '<button class="tb inst" data-act="install">Cài app</button>' : ''}` + (S.user ? `<button class="tb" data-act="logout">Đổi học sinh</button>` : '');
+}
+function render() {
+  document.documentElement.style.setProperty('--g', S.user ? GC[S.user.grade] : '#1f7a4d');
+  renderTop();
+  if ((S.view === 'home' || S.view === 'quiz' || S.view === 'result' || S.view === 'essay') && !S.user) S.view = 'login';
+  if (S.view === 'quiz' && !S.quiz) S.view = 'home';
+  if (S.view === 'result' && !S.result) S.view = 'home';
+  if (S.view === 'essay' && !S.essay) S.view = 'home';
+  app.innerHTML = ({login: loginV, home: homeV, quiz: quizV, result: resultV, essay: essayV, stats: statsV, qr: qrV}[S.view] || loginV)() + `<footer><div class="wrap">Câu hỏi và đáp án lấy từ đề cương, ma trận – đặc tả đề kiểm tra cuối học kì I môn Sinh học khối 10, 11, 12, năm học 2026 – 2027.</div></footer>`;
+  if (S.view === 'qr') drawQr();
+}
+function toQ() { const el = document.querySelector('.qgrid'); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({block: 'start'}); }
+function go(view) { S.view = view; render(); window.scrollTo(0, 0); }
+function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => toastEl.classList.remove('on'), 2600); }
+function modal(title, html, buttons) {
+  modalEl.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">${title}</h3>${html}<div class="acts">${buttons}</div></div>`;
+  modalEl.hidden = false; const b = modalEl.querySelector('.acts button:last-child'); if (b) b.focus();
+}
+function closeModal() { modalEl.hidden = true; modalEl.innerHTML = ''; }
+function copyText(t, okMsg) {
+  const fallback = () => { modal('Sao chép thủ công', `<p class="mut" style="margin:0 0 8px">Bôi đen toàn bộ nội dung bên dưới rồi sao chép.</p><textarea class="in" id="cpy" readonly style="min-height:140px">${esc(t)}</textarea>`, '<button class="btn g" data-act="close">Xong</button>'); const x = document.getElementById('cpy'); if (x) { x.focus(); x.select(); } };
+  try { navigator.clipboard.writeText(t).then(() => toast(okMsg || 'Đã sao chép'), fallback); } catch (e) { fallback(); }
+}
+
+/* ---------- actions ---------- */
+function makeQuiz(mode, ids) {
+  const g = S.user.grade, B = BANK[g];
+  if (!ids) {
+    const all = t => B[t].map((_, i) => t + '-' + i);
+    if (mode === 'exam') { const E = EXAM[g]; ids = ['mc', 'tf', 'sa'].flatMap(t => shuffle(all(t)).slice(0, E[t]).sort((a, b) => +a.split('-')[1] - +b.split('-')[1])); ids = [...ids.filter(x => x[0] === 'm'), ...ids.filter(x => x[0] === 't'), ...ids.filter(x => x[0] === 's')]; }
+    else ids = S.shuffle ? shuffle(all(mode)) : all(mode);
+  }
+  S.quiz = {g, mode, label: MODES[mode], ids, ans: {}, i: 0, t0: Date.now()};
+  go('quiz');
+}
+function saveLocal(rec) { const a = ls.get(LSK, []); a.push(rec); ls.set(LSK, a.slice(-3000)); }
+function doSubmit() {
+  closeModal();
+  const q = S.quiz; let earn = 0, max = 0, u = 0, uo = 0, bl = 0; const top = {};
+  q.ids.forEach(id => { const it = getItem(q.g, id), r = gradeOne(it, q.ans[id]); earn += r.earn; max += r.max; u += r.u; uo += r.uo; bl += r.blank; const T = top[it.topic] || (top[it.topic] = {u: 0, o: 0}); T.u += r.u; T.o += r.uo; });
+  const at = Date.now();
+  const rec = {id: 'r' + at.toString(36) + Math.random().toString(36).slice(2, 7), name: S.user.name, lop: S.user.lop, grade: q.g, mode: q.mode, label: q.label, score: Math.round(earn / max * 1000) / 100, ok: uo, total: u, dur: Math.round((at - q.t0) / 1000), at};
+  saveLocal(rec);
+  if (DB && dbStatus !== 'readonly') { try { DB.collection('results').doc(rec.id).set(rec).catch(() => { dbStatus = 'readonly'; }); } catch (e) { dbStatus = 'readonly'; } }
+  S.result = {...rec, ids: q.ids, ans: q.ans, top, earn, max, blank: bl};
+  S.quiz = null; S.rf = 'all';
+  go('result');
+}
+function leaveGuard(fn) {
+  if (S.view === 'quiz' && S.quiz && Object.keys(S.quiz.ans).length) {
+    modal('Thoát khỏi bài đang làm?', '<p style="margin:0">Bài làm chưa nộp sẽ không được lưu kết quả.</p>', '<button class="btn ghost" data-act="close">Ở lại làm tiếp</button><button class="btn acc" data-act="leaveOk">Thoát</button>');
+    leaveGuard.fn = fn; return;
+  }
+  fn();
+}
+function setLoginErr(t) { S.err = t; const e = document.getElementById('lerr'); if (e) e.textContent = t; }
+function login() {
+  const name = normName(S.draft.name), lop = normLop(S.draft.lop), g = S.draft.grade;
+  if (name.length < 3 || !/\s/.test(name)) return setLoginErr('Em hãy nhập đầy đủ họ và tên.');
+  if (!lop) return setLoginErr('Em hãy nhập lớp, ví dụ 11A2.');
+  if (!g) return setLoginErr('Em hãy chọn khối lớp.');
+  const m = lop.match(/^(10|11|12)/);
+  if (m && +m[1] !== g) return setLoginErr(`Lớp ${lop} không thuộc khối ${g}. Em kiểm tra lại nhé.`);
+  S.err = ''; S.user = {name, lop, grade: g}; ls.set(LSU, S.user);
+  S.sf = {g: String(g), lop, mode: 'all'};
+  go('home');
+}
+const A = {
+  brand: () => leaveGuard(() => go(S.user ? 'home' : 'login')),
+  grade: v => { S.draft.grade = +v; document.querySelectorAll('.gbtn').forEach(b => { const on = +b.dataset.v === +v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); setLoginErr(''); },
+  home: () => leaveGuard(() => go(S.user ? 'home' : 'login')),
+  stats: () => leaveGuard(() => go('stats')),
+  qr: () => leaveGuard(() => go('qr')),
+  install: () => doInstall(),
+  qrMake: () => render(),
+  qrCopy: () => { const L = qrList(); copyText((L.length ? L : ['']).map(l => (l ? 'Lớp ' + l + ': ' : '') + qrLink(l)).join('\n'), 'Đã sao chép liên kết'); },
+  qrFull: () => { const c = document.querySelector('.qrc'); try { const p = c && c.requestFullscreen && c.requestFullscreen(); if (p && p.catch) p.catch(() => toast('Trình duyệt không cho mở toàn màn hình – hãy phóng to trang.')); } catch (e) { toast('Trình duyệt không cho mở toàn màn hình – hãy phóng to trang.'); } },
+  logout: () => leaveGuard(() => { S.user = null; S.quiz = null; S.result = null; S.essay = null; S.draft = {name: '', lop: '', grade: 0}; S.stab = 'class'; go('login'); }),
+  leaveOk: () => { closeModal(); S.quiz = null; const f = leaveGuard.fn; leaveGuard.fn = null; if (f) f(); },
+  close: closeModal,
+  start: v => { if (v === 'es') { S.essay = {g: S.user.grade, txt: {}, show: {}, self: {}}; go('essay'); } else makeQuiz(v); },
+  opt: v => { const q = S.quiz, id = q.ids[q.i]; q.ans[id] = q.ans[id] === +v ? null : +v; render(); },
+  tfv: v => { const q = S.quiz, id = q.ids[q.i], [k, b] = v.split(':'), arr = (q.ans[id] || [null, null, null, null]).slice(), val = b === '1'; arr[+k] = arr[+k] === val ? null : val; q.ans[id] = arr; render(); },
+  go: v => { S.quiz.i = +v; render(); toQ(); },
+  prev: () => { if (S.quiz.i > 0) { S.quiz.i--; render(); toQ(); } },
+  next: () => { if (S.quiz.i < S.quiz.ids.length - 1) { S.quiz.i++; render(); toQ(); } },
+  submit: () => {
+    const q = S.quiz, left = q.ids.filter(x => ansState(getItem(q.g, x), q.ans[x]) !== 'done').length;
+    if (left) modal('Nộp bài?', `<p style="margin:0">Em còn <b>${left}</b> câu chưa làm hoặc làm chưa đủ ý. Các ý bỏ trống sẽ không được tính điểm.</p>`, '<button class="btn ghost" data-act="close">Làm tiếp</button><button class="btn acc" data-act="doSubmit">Nộp bài</button>');
+    else modal('Nộp bài?', '<p style="margin:0">Em đã làm hết các câu. Nộp bài để xem điểm và lời giải nhé.</p>', '<button class="btn ghost" data-act="close">Kiểm tra lại</button><button class="btn acc" data-act="doSubmit">Nộp bài</button>');
+  },
+  doSubmit,
+  rf: v => { S.rf = v; render(); document.getElementById('review')?.scrollIntoView({block: 'start'}); },
+  again: () => { const r = S.result; S.user = S.user || {name: r.name, lop: r.lop, grade: r.grade}; makeQuiz(r.mode, r.mode === 'retry' ? r.ids.slice() : undefined); },
+  retryWrong: () => { const r = S.result; makeQuiz('retry', r.ids.filter(id => !gradeOne(getItem(r.grade, id), r.ans[id]).full)); },
+  copyRes: () => copyText(lineOf(S.result), 'Đã sao chép phiếu kết quả – dán vào Zalo để gửi thầy cô'),
+  showEs: v => { S.essay.show[v] = true; render(); document.getElementById('es-' + v)?.scrollIntoView({block: 'center'}); },
+  selfEs: v => { const [k, b] = v.split(':'); S.essay.self[k] = b === '1'; render(); },
+  stab: v => { S.stab = v; render(); },
+  copyTsv: () => {
+    const f = S.sf, R = S.stab === 'me' && S.user ? myRows() : allRows().filter(r => (f.g === 'all' || r.grade === +f.g) && (f.lop === 'all' || r.lop === f.lop) && (f.mode === 'all' || r.mode === f.mode));
+    const t = ['Họ và tên\tLớp\tKhối\tPhần\tĐiểm\tSố ý đúng\tTổng số ý\tThời gian làm\tThời điểm nộp', ...R.map(r => [r.name, r.lop, r.grade, r.label, fmtScore(r.score), r.ok, r.total, fmtDur(r.dur), fmtDate(r.at)].join('\t'))].join('\n');
+    copyText(t, `Đã sao chép ${R.length} lượt làm bài – dán vào Excel`);
+  },
+  import: () => {
+    const got = parseLines(S.imp || ''), have = new Set(allRows().map(r => r.id)); let n = 0;
+    const a = ls.get(LSK, []);
+    got.forEach(r => { const x = clean(r); if (x && !have.has(x.id)) { a.push(x); have.add(x.id); n++; } });
+    ls.set(LSK, a.slice(-3000));
+    if (!got.length) return toast('Không tìm thấy phiếu kết quả hợp lệ.');
+    S.imp = ''; render(); toast(`Đã thêm ${n} phiếu mới${got.length - n ? `, bỏ qua ${got.length - n} phiếu trùng` : ''}.`);
+  },
+  clearLocal: () => modal('Xoá dữ liệu trên máy này?', '<p style="margin:0">Toàn bộ kết quả lưu trên trình duyệt này (kể cả phiếu đã nhập) sẽ bị xoá và không khôi phục được. Kết quả lưu trực tuyến (nếu có) không bị ảnh hưởng.</p>', '<button class="btn ghost" data-act="close">Huỷ</button><button class="btn acc" data-act="clearOk">Xoá</button>'),
+  clearOk: () => { ls.del(LSK); closeModal(); render(); toast('Đã xoá dữ liệu trên máy này.'); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const f = A[b.dataset.act]; if (f) { e.preventDefault(); f(b.dataset.v, b); } });
+document.addEventListener('submit', e => { if (e.target.id === 'loginf') { e.preventDefault(); login(); } });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'f-name') S.draft.name = t.value;
+  else if (t.id === 'f-lop') { S.draft.lop = t.value; const m = normLop(t.value).match(/^(10|11|12)/); if (m && S.draft.grade !== +m[1]) A.grade(m[1]); }
+  else if (t.id === 'sa-in' && S.quiz) {
+    const q = S.quiz; q.ans[q.ids[q.i]] = t.value;
+    const st = ansState(getItem(q.g, q.ids[q.i]), t.value), d = document.querySelectorAll('.dot')[q.i]; if (d) d.className = `dot ${st} cur`;
+    const done = q.ids.filter(x => ansState(getItem(q.g, x), q.ans[x]) === 'done').length;
+    document.getElementById('donec').textContent = done; document.getElementById('progi').style.width = done / q.ids.length * 100 + '%';
+  }
+  else if (t.classList.contains('es-t') && S.essay) S.essay.txt[t.dataset.k] = t.value;
+  else if (t.id === 'imp') S.imp = t.value;
+  else if (t.id === 'q-lops') S.qr.lops = t.value;
+  else if (t.id === 'q-url') S.qr.url = t.value;
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'shuf') { S.shuffle = t.checked; ls.set(LSS, S.shuffle); }
+  else if (t.classList.contains('sf')) { S.sf[t.dataset.k] = t.value; if (t.dataset.k === 'g') S.sf.lop = 'all'; render(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !modalEl.hidden) return closeModal();
+  if (e.key === 'Enter' && (e.target.id === 'q-lops' || e.target.id === 'q-url')) { e.preventDefault(); return render(); }
+  if (S.view !== 'quiz' || !modalEl.hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+  if (e.key === 'ArrowRight') A.next(); else if (e.key === 'ArrowLeft') A.prev();
+  else { const k = 'abcd'.indexOf(e.key.toLowerCase()); const it = getItem(S.quiz.g, S.quiz.ids[S.quiz.i]); if (k >= 0 && it.t === 'mc' && !e.ctrlKey && !e.metaKey) A.opt(String(k)); }
+});
+modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+setInterval(() => { const t = document.getElementById('timer'); if (t && S.quiz) t.textContent = fmtDur(Math.floor((Date.now() - S.quiz.t0) / 1000)); }, 1000);
+
+/* ---------- online results (when the page runs as a shared artifact) ---------- */
+function initDb() {
+  const C = window.claude;
+  if (!C || typeof C.use !== 'function') return;
+  C.use('db').then(db => {
+    if (!db) return;
+    DB = db; dbStatus = 'loading';
+    const tm = setTimeout(() => { if (dbStatus === 'loading') { dbStatus = 'slow'; if (S.view === 'stats') render(); } }, 10000);
+    try {
+      db.collection('results').orderBy('at', 'desc').limit(1000).onSnapshot(s => {
+        dbRows = s.docs.map(d => d.data());
+        if (!s.metadata.fromCache) { clearTimeout(tm); if (dbStatus !== 'readonly') dbStatus = 'ok'; }
+        if (S.view === 'stats') render();
+      }, () => { clearTimeout(tm); dbStatus = 'error'; if (S.view === 'stats') render(); });
+    } catch (e) { clearTimeout(tm); dbStatus = 'error'; }
+  }).catch(() => {});
+}
+
+function start(d) {
+  if (d && d.S && typeof d.S === 'object') Object.assign(S, d.S);
+  else {
+    const u = ls.get(LSU, null);
+    if (u && BANK[u.grade]) S.draft = {name: u.name || '', lop: u.lop || '', grade: +u.grade};
+    S.shuffle = ls.get(LSS, true) !== false;
+  }
+  if (!S.qr || typeof S.qr !== 'object') S.qr = {lops: '', url: ''};
+  if (!S.qr.url) S.qr.url = APP_URL;
+  if (readHash() && !S.user) S.view = 'login';
+  addEventListener('hashchange', () => { if (readHash()) { if (!S.user) S.view = 'login'; render(); } });
+  window.claude?.hot?.snapshot?.(() => ({S}));
+  render();
+  initDb();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
